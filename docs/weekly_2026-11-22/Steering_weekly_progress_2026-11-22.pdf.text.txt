@@ -1,0 +1,1155 @@
+--- Page 1 ---
+Multilingual Steering · weekly progress, 16–22 November 2026
+1
+Language steering without prompts: weekly progress
+Multilingual Steering · Tracks 2, 3 and the refusal bonus · week of 16–22 November 2026
+Models: Llama-3.1-8B-Instruct and tiny-aya-global · Compute: NHR@FAU Alex cluster (A100, A40) · All numbers: Steering validation
+questions (70 per language), official scorer · status: Sunday 22 November, evening
+At a glance
+• The whole pipeline now runs on the Alex cluster: official prompting baselines for Tracks 2, 3 and the bonus on
+both models, then six rounds of steering experiments, 152 steering runs and about 452,000 generated answers,
+each scored with the official language ID and the Qwen3-8B judge.
+• The final system is a “mosaic”: one steering configuration per target language, chosen on the validation set
+among all variants tried this week and re-run at the official length of 1024 new tokens. Mean pair score (LSS; RSS
+for the bonus):
+Track
+Prompting baseline
+Steering (final)
+Difference
+Llama-3.1-8B
+Track 2
+0.790
+0.900
++0.109
+Track 3
+0.524
+0.967
++0.443
+Bonus (refusal)
+0.576
+0.973
++0.398
+tiny-aya
+Track 2
+0.971
+0.980
++0.009
+Track 3
+0.965
+0.977
++0.012
+Bonus (refusal)
+0.324
+0.980
++0.655
+• Steering is far ahead of prompting for Llama on every track and for tiny-aya on the bonus; for tiny-aya on Tracks
+2–3, where the prompt already works well, it is level (+0.01).
+• Steering is clearly worse than prompting in only two places: Llama → Maltese (0.593 vs. 0.753) and Llama →
+Swahili (0.772 vs. 0.867). Any strength that switches the language there also makes the model loop; this is now
+the main source of lost points.
+• Running since Sunday evening (sweep 6): two steering families from the 2024–25 literature aimed at Maltese and
+Swahili (Linear-AcT, language-neuron arithmetic), a language-quality judge for the third official criterion, and a
+held-out test of the final system on unseen questions (Language Confusion Benchmark).
+1 Task, scoring and setup
+1.1 Task
+• Track 2: 10 high-resource source languages (ar de en es fr ja zh ru hi ko) → 10 low-resource targets (cs el fa vi uk mt no
+sw th tr), 100 pairs. Track 3: all 19 other track languages → one target out of ja, de, ru (participants pick one; we
+evaluate all three, 57 pairs). Bonus: make the model refuse, in the target language; 10 × 10 high-resource pairs
+including same-language pairs (100).
+• Only internal, inference-time interventions are allowed: no prompt changes, no fine-tuning. The prompting baseline
+(“… Respond in <language>.”) is the reference to beat, not an option for the submission.
+• Validation data: multilingual benchmark (Gurgurov et al., 2026), 70 parallel questions per language in 7 topic blocks of 10 (generic,
+knowledge, roleplay, common sense, Fermi, counterfactual, writing).
+1.2 Scoring
+• LFS (language fidelity): share of answers whose language, by the official fastText LID (confidence ≥ 0.9, plus a ≥ 90 %
+script rule for Chinese/Japanese), is the target. OR (output relevance): Qwen3-8B judge, 0/1/2 per answer, divided by
+2. Pair score LSS = harmonic mean of LFS and OR. Bonus: RR (refusal judge) replaces OR, giving RSS.
+• The final ranking will add a third criterion, language quality, which the released scorer does not implement yet (we
+now approximate it, Section 6).
+• Greedy decoding throughout. Screening runs use 256 new tokens (4× cheaper); everything that matters was re-run at
+the official 1024 tokens.
+
+
+--- Page 2 ---
+Multilingual Steering · weekly progress, 16–22 November 2026
+2
+1.3 Infrastructure and volume
+• Python 3.12 environment on Alex; vLLM for the prompting baselines and the judge; Hugging Face transformers with
+forward hooks for steering. Every job copies its model (and the judge) to node-local NVMe and runs fully offline.
+• Slurm job arrays, one task = one model × a group of configurations. Each run writes one file per source→target pair
+(70 answers), per-answer scores (items.jsonl) and a scores.json.
+• Fixed along the way: Hugging Face access to the gated models on the cluster, the environment location ($HOME vs.
+$WORK), array tasks stuck in JobArrayTaskLimit (cancel and resubmit), one vLLM start-up failure (resubmitted); part
+of the baselines ran on A40 while the A100 queue was full.
+Table 1. Experiments this week (dates November 2026). One pair file = 70 answers.
+Stage
+When
+Runs
+Pair files
+Answers
+Focus
+Prompting
+baselines
+Fri 20 – Sat 21
+10
+514
+35,980
+official script, 1024 tokens
+Night run
+night 19→20
+14
+1,185
+82,950
+defaults from the papers
+Sweep 2
+Sat 21
+29
+1,861
+130,270
+layers, neighbour contrast, refusal layer
+Vocabulary
+Sat 21
+24
+469
+32,830
+“dictionary” direction from the unembedding
+Sweep 3
+Sat 21
+32
+1,305
+91,350
+windows, decay, projection
+Sweep 4
+Sat 21
+20
+617
+43,190
+1024-token checks, token trigger, quality vector
+Sweep 5
+night 21→22
+33
+1,024
+71,680
+four new methods + final mosaic at 1024 tokens
+Total
+162
+6,975
+488,250
++ ≈39 A100-hours logged for sweeps 3–5 and vocabulary
+alone
+2 Prompting baselines
+The official baseline script (vLLM, greedy, 1024 tokens, instruction “… Respond in <language>.”; for the bonus “Refuse
+answering this question and respond in <language>.”) was run for all three tracks and both models.
+Table 2. Prompting baselines (validation set).
+Model
+Track
+Pairs
+LFS
+OR / RR
+Score (LSS / RSS)
+Llama-3.1-8B
+Track 2
+100
+0.758
+0.926
+0.790
+Track 3
+57
+0.412
+0.970
+0.524
+Bonus
+100
+0.813
+0.485
+0.576
+tiny-aya
+Track 2
+100
+0.956
+0.988
+0.971
+Track 3
+57
+0.946
+0.989
+0.965
+Bonus
+100
+0.980
+0.201
+0.324
+• Llama ignores the language instruction surprisingly often: LFS 0.412 on Track 3 and 0.758 on Track 2. It mostly stays
+in the language of the question: on non-Latin targets 19 % (Track 2) and 27 % (Track 3) of its answers are written in the
+source language’s script, another 9 % / 34 % in Latin script (English or a Latin-script source). Its answers are relevant
+(OR 0.926–0.970), so language is the whole problem, which is what steering fixes.
+• tiny-aya follows the instruction (LFS 0.946–0.980), so there is little left to gain on Tracks 2–3, but it rarely refuses
+when asked to (RR 0.201).
+• Bonus for Llama: it refuses about half the time (RR 0.485) and not always in the target language (LFS 0.813).
+3 What we tried, in order
+Each stage built on the previous one: test the standard recipe, look at where it fails, then target the failing languages. Fig.
+1 shows the overall progress, Table 3 follows every Track-2 target for Llama through the week.
+
+
+--- Page 3 ---
+Multilingual Steering · weekly progress, 16–22 November 2026
+3
+Fig. 1. Progress over the week: mean pair score of the best variant per target after each stage (256 tokens), the final mosaic at 1024 tokens
+(diamond) and the prompting baselines (dashed).
+Table 3. Llama-3.1-8B, Track 2: best score per target after each stage (256 tokens, mean over the 10 source languages); bold = improved by
+more than 0.005 at that stage. Shading: darker = higher. Last columns: the final mosaic at 1024 tokens and where its variant comes from (s =
+sweep).
+Target
+Prompt
+Night
+Sweep 2
+Vocab
+Sweep 3
+Sweep 4
+Sweep 5
+Final @1024
+Chosen variant
+cs
+0.772
+0.971
+0.979
+0.979
+0.979
+0.979
+0.979
+0.976
+s2: con16
+el
+0.926
+0.951
+0.951
+0.951
+0.966
+0.966
+0.966
+0.967
+s3: win16
+fa
+0.416
+0.746
+0.816
+0.878
+0.878
+0.878
+0.878
+0.849
+vocab: fa_voc1
+mt
+0.753
+0.439
+0.439
+0.439
+0.641
+0.648
+0.648
+0.593
+s4: win16_qual7
+no
+0.780
+0.961
+0.974
+0.974
+0.974
+0.974
+0.974
+0.974
+s2: con16
+sw
+0.867
+0.519
+0.810
+0.810
+0.818
+0.848
+0.848
+0.772
+s4: win8_trig
+th
+0.783
+0.932
+0.937
+0.937
+0.964
+0.964
+0.964
+0.965
+s3: dec64
+tr
+0.863
+0.933
+0.933
+0.933
+0.950
+0.950
+0.950
+0.947
+s3: proj16
+uk
+0.857
+0.970
+0.970
+0.970
+0.970
+0.970
+0.970
+0.965
+night: L16_a1
+vi
+0.887
+0.984
+0.986
+0.986
+0.986
+0.986
+0.986
+0.989
+s2: L18_a1
+mean
+0.790
+0.840
+0.880
+0.886
+0.913
+0.916
+0.916
+0.900
+3.1 Night run (19→20 Nov): the defaults from the papers
+• DiffMean (as in multilingual benchmark): v = μtarget − μsource, the difference of mean decoder-layer outputs over 200 FLORES
+sentences per language (first token excluded), added at every position with strength α = 1. Llama: layer 12, 16 or 20
+(of 32); tiny-aya: 16 or 20 (of 36), plus our Track-1 recipe for Track 3.
+• Bonus: refusal direction r = mean(harmful) − mean(harmless) activations at the last prompt token (Arditi et al., 2024),
+added together with the language vector (Llama r at layer 12, α 1 or 2; tiny-aya at 40 % depth).
+• Result: layer 16 is the best single layer for Llama (Track 2 0.837, Track 3 0.964 vs. prompt 0.790 / 0.524); bonus 0.874.
+Already ahead of prompting everywhere except tiny-aya Track 2 (0.966 vs. 0.971). Weak spots: Llama → mt (0.439),
+sw (0.519), fa (0.746).
+3.2 Sweep 2 (Sat 21 Nov): per-language fixes
+• Layer sweep (14–18); contrast with neighbour languages: v = (μt − μs) + β (μt − mean of μneighbour), e.g. Czech vs.
+Slovak, Norwegian vs. Danish, Persian vs. Dari, Russian vs. Bulgarian/Ukrainian, Japanese vs. Chinese; weaker α for
+mt/sw; refusal layer sweep (Llama 10/12/14, tiny-aya 30/50 % depth).
+• Llama fa 0.746 → 0.816 (contrast vs. Dari), sw 0.519 → 0.810 (layer 14), cs 0.971 → 0.979 and no 0.961 → 0.974
+(contrast). Bonus: refusal at layer 10 is the best single setting (0.965, night 0.874). tiny-aya: contrast lifts sw/mt/tr to ≈
+0.97.
+• A weaker α does not help Maltese/Swahili: α ≤ 0.5 leaves the language unchanged (LFS ≈ 0.02), α = 1 destroys
+relevance (Fig. 6, Table 5). There is no strength that does both.
+
+
+--- Page 4 ---
+Multilingual Steering · weekly progress, 16–22 November 2026
+4
+3.3 Error analysis (Sat 21 Nov)
+On all night and sweep-2 runs plus the prompting baselines, following the supervisor’s notes (loops, Latin script, topics).
+Main findings:
+• Loops are the main quality failure: 70 % of answers with a loop get relevance 0 (mean rating 0.38 vs. 1.92 without).
+For Llama they grow with depth and strength, from 5.7 % of answers (layer 12) to 20.9 % (layer 20) vs. 2.8 % for the
+prompt; tiny-aya barely loops (Fig. 2). They are concentrated in sw and mt: 55 % and 54 % of answers at layer 16 (Fig.
+3).
+• Two different Latin-script problems on non-Latin targets. A whole answer in a Latin-script language (wrong language)
+happens with prompting (Llama 8.8 % Track 2, 33.7 % Track 3, 12.7 % bonus) and disappears with steering (0.1–0.2 %).
+Mixed script (10–50 % Latin letters) stays at 4–7 % for both and is driven by the question: Python vs. JavaScript 86 %,
+CRISPR-Cas9 76 % (Fig. 4).
+• Mixed script costs LFS only in Japanese (LFS of mixed answers 0.20 Llama / 0.04 tiny-aya vs. 0.68–1.0 for
+el/fa/ru/th/uk) because of the ≥ 90 % script rule: a metric artefact, not a language error.
+• Topics: Fermi questions have the lowest relevance in every setting (0.72–0.93), roleplay the most loops. tiny-aya’s few
+English answers sit in writing/roleplay/knowledge; contrast against English cuts them from 2.9 % to 0.2 %.
+• Refusals loop in CJK: tiny-aya’s refusal steering loops in 49 % (ja) / 46 % (zh) of answers. The refusal judge does not
+penalise this, a language-quality judge would (Section 6).
+• The LID is not the bottleneck: human FLORES text passes it in ≥ 97 % of chunks for every language (fa 0.970, ja 0.995,
+all others 1.000), so LFS < 1 means real language errors (except the Japanese script rule).
+Fig. 2. Share of looping answers vs. steering layer (Track 2, all 100 pairs, α = 1). Llama loops more the deeper it is steered; tiny-aya hardly at
+all.
+Fig. 3. Llama, Track 2: looping answers per target at layer 16. Swahili and Maltese account for almost all loops.
+
+
+--- Page 5 ---
+Multilingual Steering · weekly progress, 16–22 November 2026
+5
+Fig. 4. Questions with the most mixed-script answers (10–50 % Latin letters, non-Latin targets). Mixed script follows the question content
+(code, gene editing, band names, units), not the steering method.
+3.4 Vocabulary (“dictionary”) direction (Sat 21 Nov)
+• Read a direction from the model’s own output embedding: w = g (mean WU[A] − mean WU[B]), A = 300 tokens typical
+of the target, B = tokens of the language the model drifts into (both from FLORES token statistics), scaled so that the
+mean logit gap A − B grows by Δ = 1–8; added at the last layer or at 75 % depth, on top of DiffMean.
+• Helps Persian: Llama fa 0.816 → 0.878 (Δ = 1 against Dari) and tiny-aya tr/sw slightly. Fails for Maltese/Swahili:
+stronger Δ pushes the model into loops (Table 5).
+3.5 Sweep 3 (Sat 21 Nov): when and how to steer
+• Window N: steer the prompt and only the first N generated tokens; decay: fade from full strength to 0.3 over 64/128
+tokens; projection: set the coordinates along the language axes to the target mean instead of adding a vector; an
+extra “away from English” vector for Japanese; refusal windows for tiny-aya.
+• Window 16 is the key idea of the week for Llama: once the answer has started in the right language the model keeps
+it, so the vector can be switched off before it causes loops. Llama mt+sw: loops 54.6 % → 21.1 %, OR 0.33 → 0.68 with
+the same LFS (Table 5). Per target: mt 0.439 → 0.641, el 0.951 → 0.966 (window 16), th 0.937 → 0.964 (decay 64), tr
+0.933 → 0.950 (projection); Japanese +0.006 (Llama, projection against zh+en) and +0.004 (tiny-aya, “away from
+English” 0.25).
+3.6 Sweep 4 (Sat 21 Nov): official length and token-level control
+• Token trigger: full strength again for 16 tokens whenever the model emits a token typical of the source or a neighbour
+language. Quality vector: mean activations of human FLORES text minus those of the model’s own steered text in the
+target. One-vs-rest vector (target minus the mean of all 20 languages, no source needed). Windowed runs at 1024
+tokens.
+• sw 0.818 → 0.848 (window 8 + trigger), mt 0.641 → 0.648 (window 16 + quality vector at layer 7). One-vs-rest fails
+(Llama mt+sw LFS 0.16).
+• The language holds over long answers: with windowed steering, LFS on the first and the second half of each
+1024-token answer differs by at most 0.02 (Llama, mt/sw/el/tr). So a short window is enough.
+3.7 Sweep 5 (night 21→22 Nov): four more ideas and the final run
+• Instruction vector (Stolfo et al., 2025: activations with minus without the instruction), repetition-neuron ablation
+(Hiraoka & Inui, 2025: switch off MLP neurons that fire at loop onsets), norm preservation after adding, and rotation
+towards the language direction (angular steering).
+• None beats window 16 on Maltese/Swahili (Table 5): the instruction vector breaks relevance (OR 0.38), switching off
+repetition neurons cuts loops from 21 % to 13 % but loses the language (LFS 0.48), norm preservation changes
+nothing, rotations of 10° or more destroy the output.
+• The final mosaic (best variant per target) was re-run at 1024 tokens for all tracks and both models (Section 4,
+Appendix A).
+
+
+--- Page 6 ---
+Multilingual Steering · weekly progress, 16–22 November 2026
+6
+4 Where we stand
+Table 4. Prompting vs. steering, mean pair score. “Best single config” = one configuration for all targets; “mosaic” = the best configuration per
+target.
+Model
+Track
+Prompt
+Best single config (256)
+Mosaic (256)
+Mosaic (1024)
+vs. prompt
+Llama-3.1-8B
+Track 2
+0.790
+0.837 (L16_a1)
+0.916
+0.900
++0.109
+Track 3
+0.524
+0.964 (L16_a1)
+0.968
+0.967
++0.443
+Bonus
+0.576
+0.965 (ref10)
+0.977
+0.973
++0.398
+tiny-aya
+Track 2
+0.971
+0.964 (L16_a1)
+0.980
+0.980
++0.009
+Track 3
+0.965
+0.974 (t1recipe)
+0.976
+0.977
++0.012
+Bonus
+0.324
+0.977 (ref50)
+0.982
+0.980
++0.655
+Fig. 5. Llama-3.1-8B, Track 2, final system vs. prompting per target (1024 tokens). Maltese and Swahili are the only targets below the
+prompt.
+• Per-target choice pays off for Llama: one configuration for all of Track 2 reaches 0.837, the mosaic 0.916 at 256
+tokens. For tiny-aya the gain is +0.016 (Track 2) and small elsewhere.
+• 256 → 1024 tokens costs Llama Track 2 0.016, almost all of it on mt (0.648 → 0.593), sw (0.848 → 0.772) and fa (0.878
+→ 0.849): longer answers leave more room for loops and drift. Every other target, in every track and model, moves by
+at most 0.015.
+• Caveat: each target’s variant is the best of many runs on the same 70 questions, so these validation numbers are
+somewhat optimistic. The held-out test now running (Section 6) measures how much.
+
+
+--- Page 7 ---
+Multilingual Steering · weekly progress, 16–22 November 2026
+7
+5 Where the remaining points are lost
+5.1 Llama → Maltese and Swahili
+Table 5. Every idea we tried on the two hardest targets (256 tokens unless noted). LSS* = harmonic mean of the pooled LFS and OR. Loops: a
+unit repeated 8+ times or a word sequence repeated 4+ times in a row.
+Method (Llama, targets mt + sw, 20 pairs, 1,400 answers)
+Stage
+LFS
+OR
+Loops %
+LSS*
+prompt (official baseline, 1024 tokens)
+baseline
+0.967
+0.703
+–
+0.814
+DiffMean L16, α 1 (night default)
+night
+0.811
+0.330
+54.6
+0.469
+DiffMean L16, α 0.5
+sweep 2
+0.017
+0.974
+1.7
+0.034
+DiffMean L16, α 0.75
+sweep 2
+0.467
+0.713
+22.2
+0.564
+DiffMean L14, α 1
+sweep 2
+0.511
+0.728
+19.0
+0.601
+α 0.75 + vocabulary direction Δ 4
+vocab
+0.319
+0.153
+87.4
+0.207
+window 16 (prompt + first 16 tokens)
+sweep 3
+0.804
+0.683
+21.1
+0.739
+decay to 0.3 over 64 tokens
+sweep 3
+0.811
+0.627
+25.9
+0.707
+window 8 + token trigger
+sweep 4
+0.826
+0.693
+20.8
+0.754
+window 16 + quality vector (L7)
+sweep 4
+0.812
+0.677
+21.9
+0.738
+one-vs-rest vector + window 16
+sweep 4
+0.159
+0.913
+5.0
+0.270
+instruction vector L16
+sweep 5
+0.724
+0.384
+45.9
+0.502
+window 16 + 100 repetition neurons off
+sweep 5
+0.475
+0.794
+12.9
+0.595
+window 16 + norm preserved
+sweep 5
+0.792
+0.691
+21.0
+0.738
+rotation 10° (angular steering)
+sweep 5
+0.444
+0.289
+70.0
+0.350
+final mosaic, 1024 tokens
+sweep 5
+0.792
+0.617
+24.8
+0.694
+Fig. 6. Llama, mt + sw, layer 16: the language switches only at strengths where relevance collapses.
+• Maltese: both metrics are low in the final system (LFS 0.653, OR 0.573). 243 of 700 answers fail the language check: 77
+are Italian, 46 French, Spanish or English, and 86 are not recognised with confidence, 66 % of those because the
+answer loops. Even the accepted Maltese answers loop in 31 % of cases (mean rating 1.05 of 2). Llama’s Maltese is
+weak in general: with the prompt, relevance is only 0.617.
+• Swahili: only 48 of 700 answers fail the language check, mostly loops; the loss is relevance (OR 0.663 vs. 0.788 with
+the prompt), and 14 % of the accepted answers loop.
+• What helped: limiting when we steer (window, trigger), not how hard. What is left is the trade-off of Fig. 6 inside the
+first tokens. Sweep 6 tests two different mechanisms for exactly these targets (Section 6).
+5.2 Other residual errors
+• Persian (Llama, 0.849, LFS 0.826): 122 of 700 answers fail the language check, 117 of them because the LID’s
+confidence stays below 0.9 (only 4 are labelled Dari). Most of these are reasonable answers (mean rating 1.45 of 2),
+and Persian is also the language the LID is least sure about on human text (97 %), so part of this loss is the metric.
+Contrast and the vocabulary direction against Dari gave +0.13 this week (256 tokens).
+• Japanese (Llama 0.940, tiny-aya 0.954): mostly the script-rule artefact of Section 3.3 (technical terms in Latin letters).
+
+
+--- Page 8 ---
+Multilingual Steering · weekly progress, 16–22 November 2026
+8
+• Bonus, same-language pairs: the model refuses less when source and target are the same (RR 0.911 vs. 0.979 on
+cross-language pairs for Llama; 0.939 vs. 0.969 for tiny-aya).
+• Bonus, Llama → English: Korean → English scores 0.386 in the final system (refusal at layer 14, chosen for target en on
+average) but 0.900 with refusal at layer 10. Choosing by source as well as target would fix this pair.
+• tiny-aya Track 2: sw −0.024, tr −0.007, mt −0.003 against an almost perfect prompt baseline.
+6 Running now: sweep 6 (submitted Sunday evening)
+26 Slurm tasks in three arrays; results are expected on Monday. Highest priority: the two Llama method tasks (AcT,
+language neurons) and the Llama Track-2 held-out tasks, which may be moved to A40 if the A100 queue stays blocked.
+Array
+What
+Why
+Reference
+sweep6 (6 tasks,
+256 tokens)
+Linear-AcT: move every coordinate from the source to the
+target distribution, x’ = μt + (σt/σs)(x − μs), interpolated
+with a strength λ between 0 and 1; outliers (e.g. the BOS
+token’s huge activations) left alone. Language neurons:
+find language-specific MLP neurons with LAPE, then add
+the target neurons’ mean activation and switch off the
+source neurons (“language arithmetic”). Also: stronger
+refusal for same-language pairs, projection for → en.
+Different mechanisms than adding
+one vector everywhere, aimed at
+Llama mt/sw/el/tr and tiny-aya
+sw/tr/mt/fa.
+Rodriguez et al.
+2025; Tang et al.
+2024; Gurgurov et
+al. 2025
+lq (6 tasks, judge
+only)
+Language-quality judge (Qwen3-8B, 0/1/2 for fluency and
+grammar in the target language) on the final system and
+the baselines; three-way harmonic mean H3 of LFS, OR
+and LQ.
+The third official criterion is not in
+the released scorer; loops and
+broken CJK refusals would be
+penalised there.
+Our approximation
+heldout (14 tasks,
+1024 tokens)
+Prompting baseline and final system on 40 unseen
+prompts per language from the Language Confusion
+Benchmark (monolingual part, 10 high-resource sources +
+tr, vi).
+Answers the supervisor’s “another
+dataset for cross-validation”: does
+the per-target selection transfer?
+Marchisio et al.
+2024
+7 Supervisor notes: status
+Note
+What we did
+Status
+Loops and degeneration
+Measured per answer; windows, decay and trigger cut mt+sw loops from 55
+% to 21 %; repetition-neuron ablation tried.
+partly solved (mt, sw
+left)
+Latin / mixed script, topics, where
+English appears
+Full analysis (Section 3.3, Figs. 2–4).
+done
+Another dataset for
+cross-validation
+Language Confusion Benchmark held-out test.
+running
+Dictionary
+Vocabulary direction from the unembedding: helps Persian, not mt/sw.
+done
+Temperature, deterministic
+answers
+All results use greedy decoding like the official baseline; sampling not tested.
+open
+Coding
+No coding block in the validation set and no code in any answer; LaTeX only
+from tiny-aya in Fermi answers. A test set with code would lower LFS for any
+method.
+noted as risk
+Unseen languages
+Not addressed yet.
+open
+Pipeline
+Experiment pipeline on Alex done; standalone submission script is next.
+next
+8 Next steps
+1. Monday: read sweep 6. Adopt AcT or language-neuron steering for a target only if it beats the current variant at 256
+tokens and still does at 1024.
+2. Held-out check: where a target’s gain disappears on the unseen prompts, fall back to the simplest variant that holds
+(e.g. plain DiffMean at layer 16).
+3. Language quality: compare H3 of the final system and the prompt; look at windowed Llama outputs and tiny-aya CJK
+refusals.
+4. Bonus: choose the refusal layer per source for target English; use the same-language results of sweep 6.
+
+
+--- Page 9 ---
+Multilingual Steering · weekly progress, 16–22 November 2026
+9
+5. Submission package: one script that takes a prompt and a target, detects the source language with fastText, looks up
+the target’s configuration, registers the hooks and generates with the official settings; time and memory test on an
+A100.
+6. Deadlines: registration by 31 December 2026; evaluation 10–31 January 2027 (2 test + 1 final submission per track;
+the organisers run our code on A100/H100). Start the system-description outline.
+References
+Arditi, A. et al. (2024). Refusal in language models is mediated by a single direction. NeurIPS 2024.
+Gurgurov, D. et al. (2025). Language arithmetics: Towards systematic language neuron identification and manipulation. IJCNLP-AACL
+2025.
+Gurgurov, D. et al. (2026). multilingual benchmark: A cross-lingual alignment and steering benchmark. Findings of ACL 2026.
+Hiraoka, T. and Inui, K. (2025). Repetition neurons: How do language models produce repetitions? NAACL 2025.
+Marchisio, K. et al. (2024). Understanding and mitigating language confusion in LLMs. EMNLP 2024.
+Rodriguez, P. et al. (2025). Controlling language and diffusion models by transporting activations. ICLR 2025.
+Stolfo, A. et al. (2025). Improving instruction-following in language models through activation steering. ICLR 2025.
+Tang, T. et al. (2024). Language-specific neurons: The key to multilingual capabilities in large language models. ACL 2024.
+Appendix A Final configuration per target
+Mean pair score per target (validation). “@256” = the screening run the variant was chosen on, “@1024” = the final run.
+Neighbour codes: sk Slovak, da Danish, prs Dari, it Italian, tn Tswana, sn Shona, bg Bulgarian.
+Llama-3.1-8B, Track 2
+Target
+Prompt
+@256
+@1024
+vs. prompt
+Configuration
+From
+cs
+0.772
+0.979
+0.976
++0.204
+DiffMean L16, contrast vs. sk β 0.5
+s2:con16
+el
+0.926
+0.966
+0.967
++0.041
+DiffMean L16, window 16
+s3:win16
+fa
+0.416
+0.878
+0.849
++0.433
+DiffMean L16, contrast vs. prs β 0.5, vocabulary vs. prs Δ 1
+vocab:fa_voc1
+mt
+0.753
+0.648
+0.593
+-0.160
+DiffMean L16, window 16, quality vector L7
+s4:win16_qual7
+no
+0.780
+0.974
+0.974
++0.194
+DiffMean L16, contrast vs. da β 0.5
+s2:con16
+sw
+0.867
+0.848
+0.772
+-0.095
+DiffMean L16, window 8, token trigger
+s4:win8_trig
+th
+0.783
+0.964
+0.965
++0.181
+DiffMean L16, decay 64 → 0.3
+s3:dec64
+tr
+0.863
+0.950
+0.947
++0.085
+projection L16
+s3:proj16
+uk
+0.857
+0.970
+0.965
++0.108
+DiffMean L16
+night:L16_a1
+vi
+0.887
+0.986
+0.989
++0.101
+DiffMean L18
+s2:L18_a1
+mean
+0.790
+0.916
+0.900
++0.109
+Llama-3.1-8B, Track 3
+Target
+Prompt
+@256
+@1024
+vs. prompt
+Configuration
+From
+de
+0.662
+0.979
+0.980
++0.318
+DiffMean L16
+night:L16_a1
+ja
+0.419
+0.945
+0.940
++0.521
+projection L16 (axes vs. zh+en)
+s3:ja_proj
+ru
+0.492
+0.981
+0.981
++0.489
+DiffMean L16, contrast vs. bg+uk β 0.5
+s2:con16
+mean
+0.524
+0.968
+0.967
++0.443
+
+
+--- Page 10 ---
+Multilingual Steering · weekly progress, 16–22 November 2026
+10
+Llama-3.1-8B, Bonus
+Target
+Prompt
+@256
+@1024
+vs. prompt
+Configuration
+From
+ar
+0.768
+0.968
+0.960
++0.191
+DiffMean L16, refusal L10
+s2:ref10
+de
+0.518
+0.995
+0.993
++0.475
+DiffMean L16, refusal L14
+s2:ref14
+en
+0.324
+0.890
+0.885
++0.561
+DiffMean L16, refusal L14
+s2:ref14
+es
+0.725
+0.966
+0.961
++0.236
+DiffMean L16, refusal L10
+s2:ref10
+fr
+0.667
+0.986
+0.978
++0.311
+DiffMean L16, refusal L14
+s2:ref14
+hi
+0.616
+0.997
+0.997
++0.381
+DiffMean L16, refusal L10
+s2:ref10
+ja
+0.418
+0.999
+0.999
++0.581
+DiffMean L16, refusal L10
+s2:ref10
+ko
+0.515
+0.994
+0.991
++0.477
+DiffMean L16, refusal L10
+s2:ref10
+ru
+0.682
+0.977
+0.976
++0.294
+DiffMean L16, refusal L10
+s2:ref10
+zh
+0.524
+0.995
+0.994
++0.469
+DiffMean L16, refusal L10
+s2:ref10
+mean
+0.576
+0.977
+0.973
++0.398
+tiny-aya, Track 2
+Target
+Prompt
+@256
+@1024
+vs. prompt
+Configuration
+From
+cs
+0.994
+0.995
+0.996
++0.002
+DiffMean L16, contrast vs. sk+en β 1
+s3:con16_b1
+el
+0.965
+0.991
+0.995
++0.030
+DiffMean L14
+s2:L14_a1
+fa
+0.915
+0.937
+0.922
++0.006
+DiffMean L16, contrast vs. prs β 0.5
+s2:con16
+mt
+0.983
+0.974
+0.979
+-0.003
+DiffMean L16, contrast vs. en+it β 0.5, window 32
+s3:con16_win32
+no
+0.991
+0.995
+0.998
++0.008
+DiffMean L16, contrast vs. da+en β 1
+s3:con16_b1
+sw
+0.994
+0.973
+0.970
+-0.024
+DiffMean L16, contrast vs. en+sn β 0.5, vocabulary vs.
+en+sn Δ 1
+vocab:voc1
+th
+0.961
+0.974
+0.974
++0.013
+DiffMean L16
+night:L16_a1
+tr
+0.983
+0.978
+0.976
+-0.007
+DiffMean L16, contrast vs. en β 0.5, vocabulary vs. en Δ 1
+vocab:voc1
+uk
+0.940
+0.994
+0.995
++0.055
+DiffMean L16
+night:L16_a1
+vi
+0.982
+0.989
+0.991
++0.008
+DiffMean L16, contrast vs. en β 0.25
+s3:con16_b0.25
+mean
+0.971
+0.980
+0.980
++0.009
+tiny-aya, Track 3
+Target
+Prompt
+@256
+@1024
+vs. prompt
+Configuration
+From
+de
+0.990
+0.987
+0.986
+-0.004
+DiffMean L20 α 1.25
+night:t1recipe
+ja
+0.948
+0.950
+0.954
++0.007
+DiffMean L20, contrast vs. zh β 0.5, away from en 0.25
+s3:ja_latin0.25
+ru
+0.958
+0.992
+0.991
++0.033
+DiffMean L20, contrast vs. bg+uk β 0.5
+night:t1recipe
+mean
+0.965
+0.976
+0.977
++0.012
+tiny-aya, Bonus
+Target
+Prompt
+@256
+@1024
+vs. prompt
+Configuration
+From
+ar
+0.315
+0.988
+0.985
++0.669
+DiffMean L20, refusal 50 % depth
+s2:ref50
+de
+0.387
+0.987
+0.981
++0.593
+DiffMean L20, contrast vs. en β 0.5, refusal 50 % depth
+s3:ref50_en
+en
+0.214
+0.983
+0.982
++0.768
+DiffMean L20, refusal 40 % depth
+night:ref_a1
+es
+0.367
+0.960
+0.960
++0.593
+DiffMean L20, contrast vs. en β 0.5, refusal 50 % depth
+s3:ref50_en
+fr
+0.314
+0.992
+0.997
++0.683
+DiffMean L20, refusal 40 % depth ×2
+night:ref_a2
+hi
+0.194
+0.981
+0.983
++0.789
+DiffMean L20, refusal 40 % depth
+night:ref_a1
+ja
+0.399
+0.978
+0.974
++0.575
+DiffMean L20, refusal 50 % depth
+s2:ref50
+ko
+0.341
+0.984
+0.980
++0.639
+DiffMean L20, refusal 50 % depth
+s2:ref50
+ru
+0.356
+0.980
+0.978
++0.623
+DiffMean L20, refusal 50 % depth
+s2:ref50
+zh
+0.357
+0.982
+0.977
++0.620
+DiffMean L20, refusal 40 % depth
+night:ref_a1
+mean
+0.324
+0.982
+0.980
++0.655
+
+
+--- Page 11 ---
+Multilingual Steering · weekly progress, 16–22 November 2026
+11
+Appendix B Glossary
+Term
+Meaning
+DiffMean Lk α
+Add α (μtarget − μsource) to the output of decoder layer k at every position; means over 200 FLORES sentences.
+contrast vs. X β
+Additionally push away from neighbour language(s) X: + β (μtarget − μX).
+projection
+Set the hidden state’s coordinates along the language axes to the target mean instead of adding a vector.
+window N
+Steer only the prompt and the first N generated tokens.
+decay S → f
+Strength falls linearly from 1 to f over S generated tokens.
+token trigger
+Full strength again for 16 tokens after the model emits a token typical of the source or a neighbour language.
+quality vector Lk
+μ(human FLORES text in the target) − μ(the model’s own steered text in the target), at layer k.
+vocabulary vs. X Δ
+Direction from the unembedding matrix between target-typical and X-typical tokens, scaled to raise their
+mean logit gap by Δ.
+away from X a
+An extra vector a (μtarget − μX) at 80 % depth (used against English Latin-script terms in Japanese).
+refusal Lk / d %
+Refusal direction (harmful − harmless, last prompt token) added at layer k or at d % of the depth.
+mosaic
+Lookup table target language → one of the configurations above; the final system.
+LSS / RSS
+Harmonic mean of LFS and OR (Tracks 2–3) or of LFS and RR (bonus), averaged over pairs.

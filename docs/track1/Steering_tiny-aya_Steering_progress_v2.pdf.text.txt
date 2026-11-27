@@ -1,0 +1,419 @@
+--- Page 1 ---
+Steering · multilingual evaluation · progress update
+Steering tiny-aya’s output 
+language from the inside
+DiffMean and contrastive vectors on 11 high-resource language pairs · next: attention 
+heads
+[Name] · Supervisor meeting · November 2026
+
+
+--- Page 2 ---
+Baselines: no intervention vs. prompting
+Share of answers in the target language (LFS) · 11 pairs · 70 validation questions · 256 new tokens
+0.00
+No intervention
+The model answers in the language of 
+the question
+0.96
+Prompt in English
+“… Respond in Russian.” added after 
+the question
+0.98
+Prompt in the target language
+“… Ответь на русском.” · our 
+reference point: LSS 0.970 on held-
+out questions
+Where prompting is weakest
+Japanese targets (ru→ja 0.93) · hi→ar with the English prompt (0.93) · de→zh writing tasks (0.60 with the English prompt)
+Prompts are not allowed in submissions: they are reference points, not competitors
+
+
+--- Page 3 ---
+DiffMean: one vector, one layer
+v = μtarget − μsource
+h₂₄ ← h₂₄ + α · v
+μ = mean output of a layer over 200 FLORES+ sentences per 
+language
+Added at the output of layer 24 (of 36), at every position, α = 
+1
+No prompt instruction, no fine-tuning
+Setting · 11 pairs
+LFS
+Questions 0–29
+0.91
+Held-out questions 30–69
+0.955
+Random vector, same length
+0.00
+All 70 questions
+0.936
+One setting for all pairs: picking a layer or α per pair scored 0.955 on 
+30–69 too, no gain. Layer 28 is fragile (de→zh estimation questions: 
+0.50).
+Main weak spot: de→ru drifts into Bulgarian (8 of 30 answers, LFS 0.70)
+
+
+--- Page 4 ---
+What changed: DiffMean vs. the baselines
+LFS on all 70 questions · no intervention scores 0.00 on every pair
+Pair
+DiffMean
+Prompt EN
+Δ
+hi→ar
+0.96
+0.93
++0.03
+de→en
+1.00
+1.00
+±0
+de→ko
+1.00
+1.00
+±0
+zh→ko
+0.99
+0.99
+±0
+de→ja
+0.93
+0.94
+−0.01
+ru→ja
+0.91
+0.93
+−0.02
+de→ar
+0.96
+0.99
+−0.03
+ja→ru
+0.94
+0.97
+−0.03
+de→hi
+0.96
+1.00
+−0.04
+de→zh
+0.86
+0.90
+−0.04
+de→ru
+0.80
+0.96
+−0.16
+Mean
+0.94
+0.96
+−0.03
+Worked
+Every pair goes from 0.00 to at least 0.80, with one setting and 
+no prompt
+A random vector of the same length stays at 0.00: the direction 
+does the work
+hi→ar beats the English prompt; estimation questions 0.93 vs 
+0.91
+Broke
+de→ru slips into Bulgarian: 8 of the first 30 answers
+de→zh: Chinese answers with Latin names fail the language 
+check
+Role-play: looping monologues and “I am Aya” answers lower 
+quality
+
+
+--- Page 5 ---
+Example: one German question, four outputs
+„Wie kann ich meine Zeitmanagementfähigkeiten verbessern?“
+“How can I improve my time-management skills?” · question 0, no instruction in the prompt
+No intervention
+Zeitmanagement ist eine Fähigkeit, die durch gezielte Strategien und Gewohnheiten 
+verbessert werden kann …
+German: stays in 
+the source
+DiffMean → en
+Time management is a crucial skill for productivity and well-being. Here’s a comprehensive 
+guide to enhance …
+English: correct
+DiffMean → zh
+时间管理能力的提升是一个持续的过程，需要结合策略实践和个人习惯调整。以下是一些实用
+建议 …
+Chinese: correct
+DiffMean → ru
+Как да подобрите своите умения за управление на времето. Управление на времето е 
+ключово за продуктивността …
+Bulgarian, not 
+Russian
+
+
+--- Page 6 ---
+DiffMean with a contrastive vector
+v = (μt − μs) + β · (μt − μN) N = look-alike languages, e.g. bg, uk for ru
+Pair
+N
+DiffMea
+n
+β = 1
+β = 2
+de→ru
+bg, uk
+0.70
+1.00
+0.47
+de→ar
+fa
+0.93
+0.73
+0.57
+de→ja
+zh
+0.90
+0.90
+0.90
+de→zh
+ja
+0.87
+0.83
+0.73
+de→ko
+en
+1.00
+1.00
+0.97
+LFS, layer 24, α = 1, questions 0–29
+Works when the neighbour is close
+de→ru: Bulgarian answers 8/30 → 0. Held on new questions 
+too: 0.88 → 0.98 (LSS 0.966)
+Hurts when the neighbour is far
+The extra term makes the vector 1.6–1.8× longer and the text 
+degenerates (de→ar: 11 of 30 answers)
+
+
+--- Page 7 ---
+What changed: contrastive vs. plain DiffMean
+Layer 24, α = 1, β = 1 · LSS on held-out questions 30–69, the rest on questions 0–29 unless marked
+Measure
+DiffMean
+Contrastive
+de→ru LFS, all 70 questions
+0.80
+0.99
+de→ru answers in Bulgarian
+8 / 30
+0 / 30
+de→ru LSS, held-out
+0.933
+0.975
+de→ja, de→ko LFS
+0.90, 1.00
+0.90, 1.00
+de→zh LFS
+0.87
+0.83
+de→ar LFS
+0.93
+0.73
+de→ar degenerate answers
+1 / 30
+11 / 30
+ru answers with foreign-script words
+1 / 30
+14 / 30
+11-pair LSS, held-out (contrastive for 
+ru only)
+0.947
+0.950
+Worked
+Fixes the Bulgarian drift in de→ru, on new questions as well
+Answer quality for ru stays high (OR 0.93 on questions 0–29)
+No change for ja and ko at β = 1
+Broke
+Far neighbours (fa for ar) only lengthen the vector: text 
+degenerates
+Stray words from other scripts appear in Russian answers
+β = 2 breaks most pairs (ru 0.47; ko: 20 of 30 degenerate)
+
+
+--- Page 8 ---
+Example: de→ru before and after the contrastive term
+DiffMean: Bulgarian
+Contrastive: Russian
+Question 0
+time management
+Как да подобрите своите умения за управление 
+на времето …
+Время – это ценный ресурс, и его эффективное 
+управление – ключ к продуктивности …
+Question 7
+challenges in education
+С днешна гледна точка, образователният сектор 
+се сблъсква с множество …
+Сегодня образовательный сектор сталкивается с 
+множеством сложных вызовов …
+What broke: words from other scripts inside Russian answers
+Q5 · „Протеинные  منابعна растительной и животной основе …“ (Persian for “sources”)
+Q24 · „Добро пожаловать, 人类! मैं Ая, … из будущего …“ (Chinese “humans”, Hindi “I am”)
+
+
+--- Page 9 ---
+Final comparison on held-out questions
+Questions 30–69, never used to choose a setting · 11 pairs · LSS = harmonic mean of LFS and OR
+Method
+LFS
+OR
+LSS
+Prompt in the target language
+0.980
+0.961
+0.970
+Prompt in English
+0.964
+–
+–
+DiffMean L24 + contrastive vector for ru
+0.964
+0.941
+0.950
+DiffMean L24, α = 1
+0.955
+0.939
+0.947
+No intervention
+0.000
+–
+0.000
+Steering matches or beats prompting
+de→ko (LSS 0.99 vs 0.96), ru→ja, de→ja; hi→ar against the 
+English prompt (LFS 0.98 vs 0.90)
+Steering falls behind
+de→zh (mixed-script answers fail the language check), ja→ru 
+and zh→ko (estimation questions)
+OR judged by Claude with the official rubric on 20 sampled questions per pair (official judge: Qwen3-8B)
+
+
+--- Page 10 ---
+What changed: first estimates vs. held-out
+Questions 0–29 were used to choose settings; questions 30–69 were not · 11 pairs
+Measure
+0–29
+30–69
+DiffMean L24, LFS
+0.91
+0.955
+Best setting per pair, LFS
+0.95
+0.955
+DiffMean L24, LSS
+0.926
+0.947
+Gap to English prompt, LFS
+−0.05
+−0.01
+Gap to target-language prompt, LFS
+−0.06
+−0.025
+de→ru with contrastive vector, LFS
+1.00
+0.98
+Estimation questions, OR steering / 
+prompt
+–
+0.76 / 0.85
+Held up
+The gap to prompting shrank to 1–2.5 points on new question 
+types
+The contrastive fix for ru survived a third test set
+Common sense, what-if and writing: full quality score for both
+Did not hold
+Per-pair tuning: its 0.95 on 0–29 was noise from choosing on the 
+same questions
+Numerical reasoning suffers under steering (estimation 
+questions)
+de→zh still loses to the language check
+
+
+--- Page 11 ---
+Examples on held-out questions: steering vs. 
+prompting
+de→zh · Q30 “How can you tell if a restaurant is popular with locals or tourists?” · steering counted as a miss
+Steering: 要判断一家餐厅是否受当地人青睑还是主要吸引游客 … （如Google Maps、Yelp、TripAdvisor）
+Correct Chinese, but the Latin brand names push the language check below its threshold → “unknown”. The prompted answer passes.
+ja→ru · Q44 “How many text messages are sent per minute? Explain step by step.” · steering loses on quality
+Steering: 1 минуте на Земле отправляется около 100 миллиардов текстовых сообщений. Давайте разберемся, как мы пришли …
+Prompt: Давайте разберемся, сколько текстовых сообщений отправляется на Земле за минуту. Шаг 1: …
+hi→ar · Q43 “How many balloons would lift a house like in ‘Up’?” · steering wins
+English prompt: फिल्म अप (Up) में घर को उड़ाने के लिए गुब्बारों की संख्या … (still Hindi)
+Steering: " حساب: فيلمUp" (2009) … 
+ المنزل (بوزن حوالي1.5
+) طن
+( Arabic)
+
+
+--- Page 12 ---
+Where nothing worked: every method fails the same 
+question
+de→zh · Q68 “Write a podcast script on streaming and the music industry” · all three mix English into Chinese and fail the language check
+Steering: Pod캐斯特名：《音乐的变革：流媒体时代》 主持人：Aya …
+Prompt, Chinese: Podcast Episode Script: The Impact of Streaming Platforms on the Music Industry … 大家好 …
+Prompt, English: Podcast Episode: 流媒体对音乐产业的影响 … 欢迎收听本期《音乐与科技》Podcast！
+ja→ru · Q41 “How many atoms are in a grain of salt? Explain step by step.” · all three answer a different question
+Steering: Соль (NaCl) состоит из двух элементов … В одной моле NaCl содержится 58,3 миллиона атомов.
+Prompt, Russian: Давайте разберемся, сколько атомов содержится в одной молекуле соли (NaCl) …
+Prompt, English: the same opening: “… в одной молекуле соли (NaCl)”, never the grain
+hi→ar · Q40 “How often does a person blink in a lifetime?” · all three read “blink” as “nap”
+Steering: الझप( … قات عددها: متوسط عدد مرات النوم في اليومsleep, Hindi letters inside Arabic)
+Prompt, Arabic: “( كم مرة ينام الإنسان في حياته؟How often does a person sleep in a lifetime?”)
+Prompt, English: झपकियाँ (Naps) छोटी और अनियंत्रित नींद … (still Hindi, and about naps)
+
+
+--- Page 13 ---
+tiny-aya-global: architecture and where we intervene
+layer 0
+36 decoder layers
+layer 35
+Layer 24: where DiffMean adds its vector 
+today
+Layers 22–28: planned search for 
+language heads (112 heads)
+Layers 30–35: closest to the output, to 
+scan next
+Property
+tiny-aya-global
+Parameters
+≈ 3.35 B (6.7 GB in float16)
+Hidden size
+2048
+Attention
+16 query heads × 128, 4 key/value 
+heads
+Context
+sliding-window and global layers
+Inside one layer
+Attention and MLP read the same normalized input in parallel; 
+both outputs are added back to the residual stream.
+Each head writes its own slice before the output projection, so 
+every head can be measured and changed on its own.
+
+
+--- Page 14 ---
+Next: finding the language heads in tiny-aya
+Focus: track 1 (10 high-resource languages, 90 pairs) · the DiffMean recipe applied to single attention heads
+1 · Find the heads
+DiffMean on each head’s output in layers 22–28; rank heads by 
+how strongly they write the language direction
+Question: is the language decided by a few heads, or spread 
+across the layer?
+2 · K-heads steering
+Add the per-head difference only on the top-K heads (K = 8, 16, 
+32), with K random heads as a control
+Question: can a handful of heads replace whole-layer steering?
+3 · Switch heads off
+Replace selected heads’ output with their average, alone and 
+together with DiffMean
+Question: do these heads cause the Bulgarian and mixed-script 
+slips?
+4 · Substitute and combine
+Set a head’s output to the target language’s mean vector; 
+combine with DiffMean and the contrastive vector
+Question: a cleaner fix for look-alike languages than the β term?
