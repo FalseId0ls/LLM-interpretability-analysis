@@ -1,0 +1,109 @@
+[
+ {
+  "name": "ja_base",
+  "layers": [
+   20
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "ja": [
+    "zh"
+   ]
+  },
+  "extra": [
+   {
+    "against": "en",
+    "frac": 0.8,
+    "alpha": 0.25
+   }
+  ],
+  "targets": [
+   "ja"
+  ]
+ },
+ {
+  "name": "ja_swap_script",
+  "layers": [
+   20
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "ja": [
+    "zh"
+   ]
+  },
+  "extra": [
+   {
+    "against": "en",
+    "frac": 0.8,
+    "alpha": 0.25
+   }
+  ],
+  "targets": [
+   "ja"
+  ],
+  "swap": {
+   "mode": "script",
+   "margin": 3,
+   "max": 30
+  }
+ },
+ {
+  "name": "ja_swap_dict",
+  "layers": [
+   20
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "ja": [
+    "zh"
+   ]
+  },
+  "extra": [
+   {
+    "against": "en",
+    "frac": 0.8,
+    "alpha": 0.25
+   }
+  ],
+  "targets": [
+   "ja"
+  ],
+  "swap": {
+   "mode": "dict",
+   "margin": 3,
+   "max": 30
+  }
+ },
+ {
+  "name": "ja_swap_both",
+  "layers": [
+   20
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "ja": [
+    "zh"
+   ]
+  },
+  "extra": [
+   {
+    "against": "en",
+    "frac": 0.8,
+    "alpha": 0.25
+   }
+  ],
+  "targets": [
+   "ja"
+  ],
+  "swap": {
+   "mode": "dict+script",
+   "margin": 3,
+   "max": 30
+  }
+ }
+]

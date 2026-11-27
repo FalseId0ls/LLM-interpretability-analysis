@@ -1,0 +1,85 @@
+[
+ {
+  "name": "ja_base",
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "mode": "project",
+  "neighbors": {
+   "ja": [
+    "zh",
+    "en"
+   ]
+  },
+  "targets": [
+   "ja"
+  ]
+ },
+ {
+  "name": "ja_swap_script",
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "mode": "project",
+  "neighbors": {
+   "ja": [
+    "zh",
+    "en"
+   ]
+  },
+  "targets": [
+   "ja"
+  ],
+  "swap": {
+   "mode": "script",
+   "margin": 3,
+   "max": 30
+  }
+ },
+ {
+  "name": "ja_swap_dict",
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "mode": "project",
+  "neighbors": {
+   "ja": [
+    "zh",
+    "en"
+   ]
+  },
+  "targets": [
+   "ja"
+  ],
+  "swap": {
+   "mode": "dict",
+   "margin": 3,
+   "max": 30
+  }
+ },
+ {
+  "name": "ja_swap_both",
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "mode": "project",
+  "neighbors": {
+   "ja": [
+    "zh",
+    "en"
+   ]
+  },
+  "targets": [
+   "ja"
+  ],
+  "swap": {
+   "mode": "dict+script",
+   "margin": 3,
+   "max": 30
+  }
+ }
+]

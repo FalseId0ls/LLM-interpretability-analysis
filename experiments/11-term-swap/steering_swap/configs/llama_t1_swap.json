@@ -1,0 +1,42 @@
+[
+ {
+  "name": "zh_base",
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "targets": [
+   "zh"
+  ]
+ },
+ {
+  "name": "zh_swap_script",
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "targets": [
+   "zh"
+  ],
+  "swap": {
+   "mode": "script",
+   "margin": 3,
+   "max": 30
+  }
+ },
+ {
+  "name": "zh_swap_both",
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "targets": [
+   "zh"
+  ],
+  "swap": {
+   "mode": "dict+script",
+   "margin": 3,
+   "max": 30
+  }
+ }
+]
