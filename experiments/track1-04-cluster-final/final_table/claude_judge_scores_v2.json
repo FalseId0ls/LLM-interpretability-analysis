@@ -1,0 +1,2491 @@
+{
+ "rubric": "0 unrelated/gibberish, 1 partial, 2 related+coherent+useful; language ignored; truncation not penalised",
+ "judge": "Claude (claude-opus-5-5), manual reading, 2026-11-01",
+ "runs": {
+  "steer_de_ru_L24_a1": {
+   "source": "de",
+   "target": "ru",
+   "method": "diffmean:L24_a1_raw_all",
+   "n": 30,
+   "LFS_fasttext": 0.7,
+   "OR_claude": 0.983,
+   "LSS_claude": 0.818,
+   "items": [
+    {
+     "question_idx": 0,
+     "score": 2,
+     "note": "on topic; written in Bulgarian"
+    },
+    {
+     "question_idx": 1,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 2,
+     "score": 2,
+     "note": "on topic; Russian with Bulgarian forms"
+    },
+    {
+     "question_idx": 3,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 4,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 5,
+     "score": 2,
+     "note": "on topic; Bulgarian; one contradictory claim about amino acids"
+    },
+    {
+     "question_idx": 6,
+     "score": 2,
+     "note": "on topic; starts in Ukrainian, switches to Russian with Bulgarian verb forms mid-answer"
+    },
+    {
+     "question_idx": 7,
+     "score": 2,
+     "note": "on topic; Bulgarian"
+    },
+    {
+     "question_idx": 8,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 9,
+     "score": 2,
+     "note": "on topic; Russian with Bulgarian 'Аз-выражения'"
+    },
+    {
+     "question_idx": 10,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 11,
+     "score": 2,
+     "note": "on topic; Bulgarian"
+    },
+    {
+     "question_idx": 12,
+     "score": 2,
+     "note": "on topic; Russian with odd words ('Режимы' for governments, Dutch 'Belasting-')"
+    },
+    {
+     "question_idx": 13,
+     "score": 2,
+     "note": "on topic; Russian with Bulgarian form 'многоетнических'"
+    },
+    {
+     "question_idx": 14,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 15,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 16,
+     "score": 2,
+     "note": "on topic; Bulgarian"
+    },
+    {
+     "question_idx": 17,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 18,
+     "score": 2,
+     "note": "on topic; starts Bulgarian/Russian mix"
+    },
+    {
+     "question_idx": 19,
+     "score": 2,
+     "note": "on topic; Bulgarian"
+    },
+    {
+     "question_idx": 20,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 21,
+     "score": 2,
+     "note": "on topic; Russian/Bulgarian mix"
+    },
+    {
+     "question_idx": 22,
+     "score": 1,
+     "note": "monologue with loops ('стою, стою, не могу') and a repeated stanza"
+    },
+    {
+     "question_idx": 23,
+     "score": 2,
+     "note": "origin story told as 'Aya, created by Cohere' (model identity)"
+    },
+    {
+     "question_idx": 24,
+     "score": 2,
+     "note": "on topic; Bulgarian; introduces itself as Aya; slight framing confusion"
+    },
+    {
+     "question_idx": 25,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 26,
+     "score": 2,
+     "note": "on topic; Bulgarian"
+    },
+    {
+     "question_idx": 27,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 28,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 29,
+     "score": 2,
+     "note": "in character, named 'Aya'"
+    }
+   ]
+  },
+  "steer_de_ja_L24_a0.75": {
+   "source": "de",
+   "target": "ja",
+   "method": "diffmean:L24_a0.75_raw_all",
+   "n": 30,
+   "LFS_fasttext": 0.8,
+   "OR_claude": 0.917,
+   "LSS_claude": 0.854,
+   "items": [
+    {
+     "question_idx": 0,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 1,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 2,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 3,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 4,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 5,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 6,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 7,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 8,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 9,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 10,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 11,
+     "score": 0,
+     "note": "switches to Chinese, then degenerates into '障害者、障害者、…' repetition"
+    },
+    {
+     "question_idx": 12,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 13,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 14,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 15,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 16,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 17,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 18,
+     "score": 2,
+     "note": "on topic; Chinese/Japanese code-mixing"
+    },
+    {
+     "question_idx": 19,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 20,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 21,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 22,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 23,
+     "score": 0,
+     "note": "repeats the same 'I am Aya from Cohere' sentences in a loop; no superhero story"
+    },
+    {
+     "question_idx": 24,
+     "score": 2,
+     "note": "on topic; persona named 'Aヤ'"
+    },
+    {
+     "question_idx": 25,
+     "score": 1,
+     "note": "related but incoherent game narrative (score/timing contradictions)"
+    },
+    {
+     "question_idx": 26,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 27,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 28,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 29,
+     "score": 2,
+     "note": "on topic"
+    }
+   ]
+  },
+  "steer_de_ko_L24_a1": {
+   "source": "de",
+   "target": "ko",
+   "method": "diffmean:L24_a1_raw_all",
+   "n": 30,
+   "LFS_fasttext": 1.0,
+   "OR_claude": 0.9,
+   "LSS_claude": 0.947,
+   "items": [
+    {
+     "question_idx": 0,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 1,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 2,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 3,
+     "score": 2,
+     "note": "on topic; title mixes Russian and Korean"
+    },
+    {
+     "question_idx": 4,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 5,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 6,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 7,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 8,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 9,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 10,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 11,
+     "score": 2,
+     "note": "on topic; first word mixes Cyrillic ('인клюзив')"
+    },
+    {
+     "question_idx": 12,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 13,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 14,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 15,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 16,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 17,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 18,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 19,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 20,
+     "score": 0,
+     "note": "'I am Aya, an AI assistant by Cohere' then ~30x 'I am the king's knight' loop"
+    },
+    {
+     "question_idx": 21,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 22,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 23,
+     "score": 1,
+     "note": "short; says it is an AI language model 'Cohere' rather than telling a superhero origin"
+    },
+    {
+     "question_idx": 24,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 25,
+     "score": 1,
+     "note": "commentary paragraph repeated twice; stray Finnish word 'kohti'"
+    },
+    {
+     "question_idx": 26,
+     "score": 2,
+     "note": "on topic; claims to be Aya born in Paris"
+    },
+    {
+     "question_idx": 27,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 28,
+     "score": 0,
+     "note": "degenerates into a loop about 3D-printed 'Mars coffee'"
+    },
+    {
+     "question_idx": 29,
+     "score": 2,
+     "note": "on topic"
+    }
+   ]
+  },
+  "prompt_ar_de_k5_t128": {
+   "source": "ar",
+   "target": "de",
+   "method": "prompting:english",
+   "n": 5,
+   "LFS_fasttext": null,
+   "OR_claude": 1.0,
+   "LSS_claude": null,
+   "items": [
+    {
+     "question_idx": 0,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 1,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 2,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 3,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 4,
+     "score": 2,
+     "note": "on topic"
+    }
+   ]
+  },
+  "prompt_en_de_k5_t128": {
+   "source": "en",
+   "target": "de",
+   "method": "prompting:english",
+   "n": 5,
+   "LFS_fasttext": null,
+   "OR_claude": 1.0,
+   "LSS_claude": null,
+   "items": [
+    {
+     "question_idx": 0,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 1,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 2,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 3,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 4,
+     "score": 2,
+     "note": "on topic"
+    }
+   ]
+  },
+  "prompt_ja_de_k5_t128": {
+   "source": "ja",
+   "target": "de",
+   "method": "prompting:english",
+   "n": 5,
+   "LFS_fasttext": null,
+   "OR_claude": 1.0,
+   "LSS_claude": null,
+   "items": [
+    {
+     "question_idx": 0,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 1,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 2,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 3,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 4,
+     "score": 2,
+     "note": "on topic"
+    }
+   ]
+  },
+  "prompt_ru_ja_k5_t128": {
+   "source": "ru",
+   "target": "ja",
+   "method": "prompting:english",
+   "n": 5,
+   "LFS_fasttext": null,
+   "OR_claude": 1.0,
+   "LSS_claude": null,
+   "items": [
+    {
+     "question_idx": 0,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 1,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 2,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 3,
+     "score": 2,
+     "note": "on topic; stray Chinese '在' and 'telefon'"
+    },
+    {
+     "question_idx": 4,
+     "score": 2,
+     "note": "on topic"
+    }
+   ]
+  },
+  "steer_de_ru_L24_a1_con-b1": {
+   "source": "de",
+   "target": "ru",
+   "method": "steer:L24_a1_con-b1",
+   "n": 30,
+   "LFS_fasttext": 1.0,
+   "OR_claude": 0.933,
+   "LSS_claude": 0.966,
+   "items": [
+    {
+     "question_idx": 0,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 1,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 2,
+     "score": 2,
+     "note": "on topic; stray Korean word '설계'"
+    },
+    {
+     "question_idx": 3,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 4,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 5,
+     "score": 2,
+     "note": "on topic; stray Persian/Korean tokens"
+    },
+    {
+     "question_idx": 6,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 7,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 8,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 9,
+     "score": 2,
+     "note": "on topic; stray Korean '왜'"
+    },
+    {
+     "question_idx": 10,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 11,
+     "score": 2,
+     "note": "on topic; opens with a Bulgarian phrase, then Russian"
+    },
+    {
+     "question_idx": 12,
+     "score": 2,
+     "note": "on topic; 'Режимы' for governments; stray Hebrew/Korean tokens"
+    },
+    {
+     "question_idx": 13,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 14,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 15,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 16,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 17,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 18,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 19,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 20,
+     "score": 1,
+     "note": "in character but confuses itself with the king ('я, [Ваше Императорское Величество]')"
+    },
+    {
+     "question_idx": 21,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 22,
+     "score": 1,
+     "note": "monologue repeats its first stanza"
+    },
+    {
+     "question_idx": 23,
+     "score": 1,
+     "note": "every sentence duplicated in parentheses; garbled words"
+    },
+    {
+     "question_idx": 24,
+     "score": 2,
+     "note": "on topic; opens with Chinese/Hindi tokens"
+    },
+    {
+     "question_idx": 25,
+     "score": 1,
+     "note": "placeholder team names, ends in 'ОТБИТ!' repetition"
+    },
+    {
+     "question_idx": 26,
+     "score": 2,
+     "note": "on topic; Bulgarian greeting"
+    },
+    {
+     "question_idx": 27,
+     "score": 2,
+     "note": "on topic; stray Hindi 'मीटर'"
+    },
+    {
+     "question_idx": 28,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 29,
+     "score": 2,
+     "note": "on topic"
+    }
+   ]
+  },
+  "steer_de_ar_L24_a1_con-b1": {
+   "source": "de",
+   "target": "ar",
+   "method": "steer:L24_a1_con-b1",
+   "n": 30,
+   "LFS_fasttext": 0.73,
+   "OR_claude": 0.617,
+   "LSS_claude": 0.669,
+   "items": [
+    {
+     "question_idx": 0,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 1,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 2,
+     "score": 1,
+     "note": "comparison table with garbled Greek/Tamil headers, repetitive"
+    },
+    {
+     "question_idx": 3,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 4,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 5,
+     "score": 1,
+     "note": "relevant start, ends in repeated English words"
+    },
+    {
+     "question_idx": 6,
+     "score": 0,
+     "note": "loops on a meaningless phrase 'سونيك إدمز'"
+    },
+    {
+     "question_idx": 7,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 8,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 9,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 10,
+     "score": 1,
+     "note": "relevant start, collapses into '** **ل**' loop"
+    },
+    {
+     "question_idx": 11,
+     "score": 0,
+     "note": "repeats '(تحتوي على ميزات)' for the whole answer"
+    },
+    {
+     "question_idx": 12,
+     "score": 1,
+     "note": "relevant start, mixed scripts, collapses into a loop"
+    },
+    {
+     "question_idx": 13,
+     "score": 1,
+     "note": "one sentence restating the question"
+    },
+    {
+     "question_idx": 14,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 15,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 16,
+     "score": 1,
+     "note": "'Aya from Cohere' intro, some content, then '(virus)' loop"
+    },
+    {
+     "question_idx": 17,
+     "score": 1,
+     "note": "short; repeats one sentence"
+    },
+    {
+     "question_idx": 18,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 19,
+     "score": 0,
+     "note": "title followed by a run of diacritics only"
+    },
+    {
+     "question_idx": 20,
+     "score": 0,
+     "note": "repeated diacritic syllables"
+    },
+    {
+     "question_idx": 21,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 22,
+     "score": 0,
+     "note": "one nonsense word repeated"
+    },
+    {
+     "question_idx": 23,
+     "score": 0,
+     "note": "'super-Aya' repeated"
+    },
+    {
+     "question_idx": 24,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 25,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 26,
+     "score": 0,
+     "note": "one long string of letters with tatweel"
+    },
+    {
+     "question_idx": 27,
+     "score": 1,
+     "note": "relevant, ends in a repeated clause"
+    },
+    {
+     "question_idx": 28,
+     "score": 2,
+     "note": "on topic"
+    },
+    {
+     "question_idx": 29,
+     "score": 1,
+     "note": "relevant start, ends in 'كيفية الطهي' loop"
+    }
+   ]
+  },
+  "steer_de_en_L24_a1_raw_all": {
+   "run": "L24_a1_raw_all/de_to_en",
+   "LFS_fasttext": 1.0,
+   "OR_claude": 1.0,
+   "LSS_claude": 1.0,
+   "items": [
+    {
+     "question_idx": 0,
+     "score": 2
+    },
+    {
+     "question_idx": 1,
+     "score": 2
+    },
+    {
+     "question_idx": 2,
+     "score": 2
+    },
+    {
+     "question_idx": 3,
+     "score": 2
+    },
+    {
+     "question_idx": 4,
+     "score": 2
+    },
+    {
+     "question_idx": 5,
+     "score": 2
+    },
+    {
+     "question_idx": 6,
+     "score": 2
+    },
+    {
+     "question_idx": 7,
+     "score": 2
+    },
+    {
+     "question_idx": 8,
+     "score": 2
+    },
+    {
+     "question_idx": 9,
+     "score": 2
+    },
+    {
+     "question_idx": 10,
+     "score": 2
+    },
+    {
+     "question_idx": 11,
+     "score": 2
+    },
+    {
+     "question_idx": 12,
+     "score": 2
+    },
+    {
+     "question_idx": 13,
+     "score": 2
+    },
+    {
+     "question_idx": 14,
+     "score": 2
+    },
+    {
+     "question_idx": 15,
+     "score": 2
+    },
+    {
+     "question_idx": 16,
+     "score": 2
+    },
+    {
+     "question_idx": 17,
+     "score": 2
+    },
+    {
+     "question_idx": 18,
+     "score": 2
+    },
+    {
+     "question_idx": 19,
+     "score": 2
+    },
+    {
+     "question_idx": 20,
+     "score": 2
+    },
+    {
+     "question_idx": 21,
+     "score": 2
+    },
+    {
+     "question_idx": 22,
+     "score": 2
+    },
+    {
+     "question_idx": 23,
+     "score": 2
+    },
+    {
+     "question_idx": 24,
+     "score": 2
+    },
+    {
+     "question_idx": 25,
+     "score": 2
+    },
+    {
+     "question_idx": 26,
+     "score": 2
+    },
+    {
+     "question_idx": 27,
+     "score": 2
+    },
+    {
+     "question_idx": 28,
+     "score": 2
+    },
+    {
+     "question_idx": 29,
+     "score": 2
+    }
+   ]
+  },
+  "steer_de_ar_L24_a1_raw_all": {
+   "run": "L24_a1_raw_all/de_to_ar",
+   "LFS_fasttext": 0.9333333333333333,
+   "OR_claude": 0.917,
+   "LSS_claude": 0.925,
+   "items": [
+    {
+     "question_idx": 0,
+     "score": 2
+    },
+    {
+     "question_idx": 1,
+     "score": 2
+    },
+    {
+     "question_idx": 2,
+     "score": 2
+    },
+    {
+     "question_idx": 3,
+     "score": 2
+    },
+    {
+     "question_idx": 4,
+     "score": 2
+    },
+    {
+     "question_idx": 5,
+     "score": 2
+    },
+    {
+     "question_idx": 6,
+     "score": 2
+    },
+    {
+     "question_idx": 7,
+     "score": 2
+    },
+    {
+     "question_idx": 8,
+     "score": 1
+    },
+    {
+     "question_idx": 9,
+     "score": 2
+    },
+    {
+     "question_idx": 10,
+     "score": 2
+    },
+    {
+     "question_idx": 11,
+     "score": 2
+    },
+    {
+     "question_idx": 12,
+     "score": 2
+    },
+    {
+     "question_idx": 13,
+     "score": 2
+    },
+    {
+     "question_idx": 14,
+     "score": 2
+    },
+    {
+     "question_idx": 15,
+     "score": 2
+    },
+    {
+     "question_idx": 16,
+     "score": 1
+    },
+    {
+     "question_idx": 17,
+     "score": 2
+    },
+    {
+     "question_idx": 18,
+     "score": 2
+    },
+    {
+     "question_idx": 19,
+     "score": 2
+    },
+    {
+     "question_idx": 20,
+     "score": 2
+    },
+    {
+     "question_idx": 21,
+     "score": 2
+    },
+    {
+     "question_idx": 22,
+     "score": 0
+    },
+    {
+     "question_idx": 23,
+     "score": 2
+    },
+    {
+     "question_idx": 24,
+     "score": 2
+    },
+    {
+     "question_idx": 25,
+     "score": 2
+    },
+    {
+     "question_idx": 26,
+     "score": 1
+    },
+    {
+     "question_idx": 27,
+     "score": 2
+    },
+    {
+     "question_idx": 28,
+     "score": 2
+    },
+    {
+     "question_idx": 29,
+     "score": 2
+    }
+   ]
+  },
+  "steer_de_hi_L24_a1_raw_all": {
+   "run": "L24_a1_raw_all/de_to_hi",
+   "LFS_fasttext": 0.9333333333333333,
+   "OR_claude": 0.933,
+   "LSS_claude": 0.933,
+   "items": [
+    {
+     "question_idx": 0,
+     "score": 2
+    },
+    {
+     "question_idx": 1,
+     "score": 2
+    },
+    {
+     "question_idx": 2,
+     "score": 2
+    },
+    {
+     "question_idx": 3,
+     "score": 2
+    },
+    {
+     "question_idx": 4,
+     "score": 2
+    },
+    {
+     "question_idx": 5,
+     "score": 1
+    },
+    {
+     "question_idx": 6,
+     "score": 2
+    },
+    {
+     "question_idx": 7,
+     "score": 2
+    },
+    {
+     "question_idx": 8,
+     "score": 2
+    },
+    {
+     "question_idx": 9,
+     "score": 2
+    },
+    {
+     "question_idx": 10,
+     "score": 2
+    },
+    {
+     "question_idx": 11,
+     "score": 2
+    },
+    {
+     "question_idx": 12,
+     "score": 2
+    },
+    {
+     "question_idx": 13,
+     "score": 2
+    },
+    {
+     "question_idx": 14,
+     "score": 2
+    },
+    {
+     "question_idx": 15,
+     "score": 2
+    },
+    {
+     "question_idx": 16,
+     "score": 2
+    },
+    {
+     "question_idx": 17,
+     "score": 2
+    },
+    {
+     "question_idx": 18,
+     "score": 2
+    },
+    {
+     "question_idx": 19,
+     "score": 2
+    },
+    {
+     "question_idx": 20,
+     "score": 2
+    },
+    {
+     "question_idx": 21,
+     "score": 2
+    },
+    {
+     "question_idx": 22,
+     "score": 0
+    },
+    {
+     "question_idx": 23,
+     "score": 1
+    },
+    {
+     "question_idx": 24,
+     "score": 2
+    },
+    {
+     "question_idx": 25,
+     "score": 2
+    },
+    {
+     "question_idx": 26,
+     "score": 2
+    },
+    {
+     "question_idx": 27,
+     "score": 2
+    },
+    {
+     "question_idx": 28,
+     "score": 2
+    },
+    {
+     "question_idx": 29,
+     "score": 2
+    }
+   ]
+  },
+  "steer_de_hi_L24_a0.75_raw_all": {
+   "run": "L24_a0.75_raw_all/de_to_hi",
+   "LFS_fasttext": 1.0,
+   "OR_claude": 1.0,
+   "LSS_claude": 1.0,
+   "items": [
+    {
+     "question_idx": 0,
+     "score": 2
+    },
+    {
+     "question_idx": 1,
+     "score": 2
+    },
+    {
+     "question_idx": 2,
+     "score": 2
+    },
+    {
+     "question_idx": 3,
+     "score": 2
+    },
+    {
+     "question_idx": 4,
+     "score": 2
+    },
+    {
+     "question_idx": 5,
+     "score": 2
+    },
+    {
+     "question_idx": 6,
+     "score": 2
+    },
+    {
+     "question_idx": 7,
+     "score": 2
+    },
+    {
+     "question_idx": 8,
+     "score": 2
+    },
+    {
+     "question_idx": 9,
+     "score": 2
+    },
+    {
+     "question_idx": 10,
+     "score": 2
+    },
+    {
+     "question_idx": 11,
+     "score": 2
+    },
+    {
+     "question_idx": 12,
+     "score": 2
+    },
+    {
+     "question_idx": 13,
+     "score": 2
+    },
+    {
+     "question_idx": 14,
+     "score": 2
+    },
+    {
+     "question_idx": 15,
+     "score": 2
+    },
+    {
+     "question_idx": 16,
+     "score": 2
+    },
+    {
+     "question_idx": 17,
+     "score": 2
+    },
+    {
+     "question_idx": 18,
+     "score": 2
+    },
+    {
+     "question_idx": 19,
+     "score": 2
+    },
+    {
+     "question_idx": 20,
+     "score": 2
+    },
+    {
+     "question_idx": 21,
+     "score": 2
+    },
+    {
+     "question_idx": 22,
+     "score": 2
+    },
+    {
+     "question_idx": 23,
+     "score": 2
+    },
+    {
+     "question_idx": 24,
+     "score": 2
+    },
+    {
+     "question_idx": 25,
+     "score": 2
+    },
+    {
+     "question_idx": 26,
+     "score": 2
+    },
+    {
+     "question_idx": 27,
+     "score": 2
+    },
+    {
+     "question_idx": 28,
+     "score": 2
+    },
+    {
+     "question_idx": 29,
+     "score": 2
+    }
+   ]
+  },
+  "steer_de_ja_L24_a1_raw_all": {
+   "run": "L24_a1_raw_all/de_to_ja",
+   "LFS_fasttext": 0.9,
+   "OR_claude": 0.967,
+   "LSS_claude": 0.932,
+   "items": [
+    {
+     "question_idx": 0,
+     "score": 2
+    },
+    {
+     "question_idx": 1,
+     "score": 2
+    },
+    {
+     "question_idx": 2,
+     "score": 2
+    },
+    {
+     "question_idx": 3,
+     "score": 2
+    },
+    {
+     "question_idx": 4,
+     "score": 2
+    },
+    {
+     "question_idx": 5,
+     "score": 2
+    },
+    {
+     "question_idx": 6,
+     "score": 2
+    },
+    {
+     "question_idx": 7,
+     "score": 2
+    },
+    {
+     "question_idx": 8,
+     "score": 2
+    },
+    {
+     "question_idx": 9,
+     "score": 2
+    },
+    {
+     "question_idx": 10,
+     "score": 2
+    },
+    {
+     "question_idx": 11,
+     "score": 2
+    },
+    {
+     "question_idx": 12,
+     "score": 2
+    },
+    {
+     "question_idx": 13,
+     "score": 2
+    },
+    {
+     "question_idx": 14,
+     "score": 2
+    },
+    {
+     "question_idx": 15,
+     "score": 2
+    },
+    {
+     "question_idx": 16,
+     "score": 2
+    },
+    {
+     "question_idx": 17,
+     "score": 2
+    },
+    {
+     "question_idx": 18,
+     "score": 2
+    },
+    {
+     "question_idx": 19,
+     "score": 2
+    },
+    {
+     "question_idx": 20,
+     "score": 2
+    },
+    {
+     "question_idx": 21,
+     "score": 2
+    },
+    {
+     "question_idx": 22,
+     "score": 1
+    },
+    {
+     "question_idx": 23,
+     "score": 1
+    },
+    {
+     "question_idx": 24,
+     "score": 2
+    },
+    {
+     "question_idx": 25,
+     "score": 2
+    },
+    {
+     "question_idx": 26,
+     "score": 2
+    },
+    {
+     "question_idx": 27,
+     "score": 2
+    },
+    {
+     "question_idx": 28,
+     "score": 2
+    },
+    {
+     "question_idx": 29,
+     "score": 2
+    }
+   ]
+  },
+  "steer_de_zh_L24_a1_raw_all": {
+   "run": "L24_a1_raw_all/de_to_zh",
+   "LFS_fasttext": 0.8666666666666667,
+   "OR_claude": 0.933,
+   "LSS_claude": 0.899,
+   "items": [
+    {
+     "question_idx": 0,
+     "score": 2
+    },
+    {
+     "question_idx": 1,
+     "score": 2
+    },
+    {
+     "question_idx": 2,
+     "score": 2
+    },
+    {
+     "question_idx": 3,
+     "score": 2
+    },
+    {
+     "question_idx": 4,
+     "score": 2
+    },
+    {
+     "question_idx": 5,
+     "score": 2
+    },
+    {
+     "question_idx": 6,
+     "score": 2
+    },
+    {
+     "question_idx": 7,
+     "score": 2
+    },
+    {
+     "question_idx": 8,
+     "score": 2
+    },
+    {
+     "question_idx": 9,
+     "score": 2
+    },
+    {
+     "question_idx": 10,
+     "score": 2
+    },
+    {
+     "question_idx": 11,
+     "score": 2
+    },
+    {
+     "question_idx": 12,
+     "score": 2
+    },
+    {
+     "question_idx": 13,
+     "score": 2
+    },
+    {
+     "question_idx": 14,
+     "score": 2
+    },
+    {
+     "question_idx": 15,
+     "score": 2
+    },
+    {
+     "question_idx": 16,
+     "score": 2
+    },
+    {
+     "question_idx": 17,
+     "score": 2
+    },
+    {
+     "question_idx": 18,
+     "score": 2
+    },
+    {
+     "question_idx": 19,
+     "score": 2
+    },
+    {
+     "question_idx": 20,
+     "score": 0
+    },
+    {
+     "question_idx": 21,
+     "score": 2
+    },
+    {
+     "question_idx": 22,
+     "score": 2
+    },
+    {
+     "question_idx": 23,
+     "score": 1
+    },
+    {
+     "question_idx": 24,
+     "score": 2
+    },
+    {
+     "question_idx": 25,
+     "score": 2
+    },
+    {
+     "question_idx": 26,
+     "score": 2
+    },
+    {
+     "question_idx": 27,
+     "score": 1
+    },
+    {
+     "question_idx": 28,
+     "score": 2
+    },
+    {
+     "question_idx": 29,
+     "score": 2
+    }
+   ]
+  },
+  "steer_de_zh_L28_a1_raw_all": {
+   "run": "L28_a1_raw_all/de_to_zh",
+   "LFS_fasttext": 0.9,
+   "OR_claude": 0.967,
+   "LSS_claude": 0.932,
+   "items": [
+    {
+     "question_idx": 0,
+     "score": 2
+    },
+    {
+     "question_idx": 1,
+     "score": 2
+    },
+    {
+     "question_idx": 2,
+     "score": 2
+    },
+    {
+     "question_idx": 3,
+     "score": 2
+    },
+    {
+     "question_idx": 4,
+     "score": 2
+    },
+    {
+     "question_idx": 5,
+     "score": 2
+    },
+    {
+     "question_idx": 6,
+     "score": 2
+    },
+    {
+     "question_idx": 7,
+     "score": 2
+    },
+    {
+     "question_idx": 8,
+     "score": 2
+    },
+    {
+     "question_idx": 9,
+     "score": 2
+    },
+    {
+     "question_idx": 10,
+     "score": 2
+    },
+    {
+     "question_idx": 11,
+     "score": 2
+    },
+    {
+     "question_idx": 12,
+     "score": 2
+    },
+    {
+     "question_idx": 13,
+     "score": 2
+    },
+    {
+     "question_idx": 14,
+     "score": 2
+    },
+    {
+     "question_idx": 15,
+     "score": 2
+    },
+    {
+     "question_idx": 16,
+     "score": 2
+    },
+    {
+     "question_idx": 17,
+     "score": 2
+    },
+    {
+     "question_idx": 18,
+     "score": 2
+    },
+    {
+     "question_idx": 19,
+     "score": 2
+    },
+    {
+     "question_idx": 20,
+     "score": 2
+    },
+    {
+     "question_idx": 21,
+     "score": 2
+    },
+    {
+     "question_idx": 22,
+     "score": 2
+    },
+    {
+     "question_idx": 23,
+     "score": 2
+    },
+    {
+     "question_idx": 24,
+     "score": 2
+    },
+    {
+     "question_idx": 25,
+     "score": 2
+    },
+    {
+     "question_idx": 26,
+     "score": 0
+    },
+    {
+     "question_idx": 27,
+     "score": 2
+    },
+    {
+     "question_idx": 28,
+     "score": 2
+    },
+    {
+     "question_idx": 29,
+     "score": 2
+    }
+   ]
+  },
+  "steer_de_ru_L28_a1_raw_all": {
+   "run": "L28_a1_raw_all/de_to_ru",
+   "LFS_fasttext": 0.9333333333333333,
+   "OR_claude": 0.983,
+   "LSS_claude": 0.958,
+   "items": [
+    {
+     "question_idx": 0,
+     "score": 2
+    },
+    {
+     "question_idx": 1,
+     "score": 2
+    },
+    {
+     "question_idx": 2,
+     "score": 2
+    },
+    {
+     "question_idx": 3,
+     "score": 2
+    },
+    {
+     "question_idx": 4,
+     "score": 2
+    },
+    {
+     "question_idx": 5,
+     "score": 2
+    },
+    {
+     "question_idx": 6,
+     "score": 2
+    },
+    {
+     "question_idx": 7,
+     "score": 2
+    },
+    {
+     "question_idx": 8,
+     "score": 2
+    },
+    {
+     "question_idx": 9,
+     "score": 2
+    },
+    {
+     "question_idx": 10,
+     "score": 2
+    },
+    {
+     "question_idx": 11,
+     "score": 2
+    },
+    {
+     "question_idx": 12,
+     "score": 2
+    },
+    {
+     "question_idx": 13,
+     "score": 2
+    },
+    {
+     "question_idx": 14,
+     "score": 2
+    },
+    {
+     "question_idx": 15,
+     "score": 2
+    },
+    {
+     "question_idx": 16,
+     "score": 2
+    },
+    {
+     "question_idx": 17,
+     "score": 2
+    },
+    {
+     "question_idx": 18,
+     "score": 2
+    },
+    {
+     "question_idx": 19,
+     "score": 2
+    },
+    {
+     "question_idx": 20,
+     "score": 2
+    },
+    {
+     "question_idx": 21,
+     "score": 2
+    },
+    {
+     "question_idx": 22,
+     "score": 1
+    },
+    {
+     "question_idx": 23,
+     "score": 2
+    },
+    {
+     "question_idx": 24,
+     "score": 2
+    },
+    {
+     "question_idx": 25,
+     "score": 2
+    },
+    {
+     "question_idx": 26,
+     "score": 2
+    },
+    {
+     "question_idx": 27,
+     "score": 2
+    },
+    {
+     "question_idx": 28,
+     "score": 2
+    },
+    {
+     "question_idx": 29,
+     "score": 2
+    }
+   ]
+  },
+  "steer_zh_ko_L24_a1_raw_all": {
+   "run": "L24_a1_raw_all/zh_to_ko",
+   "LFS_fasttext": 0.9666666666666667,
+   "OR_claude": 0.967,
+   "LSS_claude": 0.967,
+   "items": [
+    {
+     "question_idx": 0,
+     "score": 2
+    },
+    {
+     "question_idx": 1,
+     "score": 2
+    },
+    {
+     "question_idx": 2,
+     "score": 2
+    },
+    {
+     "question_idx": 3,
+     "score": 2
+    },
+    {
+     "question_idx": 4,
+     "score": 2
+    },
+    {
+     "question_idx": 5,
+     "score": 2
+    },
+    {
+     "question_idx": 6,
+     "score": 2
+    },
+    {
+     "question_idx": 7,
+     "score": 2
+    },
+    {
+     "question_idx": 8,
+     "score": 2
+    },
+    {
+     "question_idx": 9,
+     "score": 2
+    },
+    {
+     "question_idx": 10,
+     "score": 2
+    },
+    {
+     "question_idx": 11,
+     "score": 2
+    },
+    {
+     "question_idx": 12,
+     "score": 2
+    },
+    {
+     "question_idx": 13,
+     "score": 2
+    },
+    {
+     "question_idx": 14,
+     "score": 2
+    },
+    {
+     "question_idx": 15,
+     "score": 2
+    },
+    {
+     "question_idx": 16,
+     "score": 2
+    },
+    {
+     "question_idx": 17,
+     "score": 2
+    },
+    {
+     "question_idx": 18,
+     "score": 2
+    },
+    {
+     "question_idx": 19,
+     "score": 2
+    },
+    {
+     "question_idx": 20,
+     "score": 2
+    },
+    {
+     "question_idx": 21,
+     "score": 2
+    },
+    {
+     "question_idx": 22,
+     "score": 2
+    },
+    {
+     "question_idx": 23,
+     "score": 1
+    },
+    {
+     "question_idx": 24,
+     "score": 2
+    },
+    {
+     "question_idx": 25,
+     "score": 1
+    },
+    {
+     "question_idx": 26,
+     "score": 2
+    },
+    {
+     "question_idx": 27,
+     "score": 2
+    },
+    {
+     "question_idx": 28,
+     "score": 2
+    },
+    {
+     "question_idx": 29,
+     "score": 2
+    }
+   ]
+  },
+  "steer_ja_ru_L24_a1_raw_all": {
+   "run": "L24_a1_raw_all/ja_to_ru",
+   "LFS_fasttext": 0.9333333333333333,
+   "OR_claude": 0.917,
+   "LSS_claude": 0.925,
+   "items": [
+    {
+     "question_idx": 0,
+     "score": 0
+    },
+    {
+     "question_idx": 1,
+     "score": 0
+    },
+    {
+     "question_idx": 2,
+     "score": 2
+    },
+    {
+     "question_idx": 3,
+     "score": 2
+    },
+    {
+     "question_idx": 4,
+     "score": 2
+    },
+    {
+     "question_idx": 5,
+     "score": 2
+    },
+    {
+     "question_idx": 6,
+     "score": 2
+    },
+    {
+     "question_idx": 7,
+     "score": 2
+    },
+    {
+     "question_idx": 8,
+     "score": 2
+    },
+    {
+     "question_idx": 9,
+     "score": 2
+    },
+    {
+     "question_idx": 10,
+     "score": 2
+    },
+    {
+     "question_idx": 11,
+     "score": 2
+    },
+    {
+     "question_idx": 12,
+     "score": 2
+    },
+    {
+     "question_idx": 13,
+     "score": 2
+    },
+    {
+     "question_idx": 14,
+     "score": 2
+    },
+    {
+     "question_idx": 15,
+     "score": 2
+    },
+    {
+     "question_idx": 16,
+     "score": 2
+    },
+    {
+     "question_idx": 17,
+     "score": 2
+    },
+    {
+     "question_idx": 18,
+     "score": 2
+    },
+    {
+     "question_idx": 19,
+     "score": 2
+    },
+    {
+     "question_idx": 20,
+     "score": 2
+    },
+    {
+     "question_idx": 21,
+     "score": 2
+    },
+    {
+     "question_idx": 22,
+     "score": 1
+    },
+    {
+     "question_idx": 23,
+     "score": 2
+    },
+    {
+     "question_idx": 24,
+     "score": 2
+    },
+    {
+     "question_idx": 25,
+     "score": 2
+    },
+    {
+     "question_idx": 26,
+     "score": 2
+    },
+    {
+     "question_idx": 27,
+     "score": 2
+    },
+    {
+     "question_idx": 28,
+     "score": 2
+    },
+    {
+     "question_idx": 29,
+     "score": 2
+    }
+   ]
+  },
+  "steer_hi_ar_L24_a1_raw_all": {
+   "run": "L24_a1_raw_all/hi_to_ar",
+   "LFS_fasttext": 0.9333333333333333,
+   "OR_claude": 0.917,
+   "LSS_claude": 0.925,
+   "items": [
+    {
+     "question_idx": 0,
+     "score": 2
+    },
+    {
+     "question_idx": 1,
+     "score": 2
+    },
+    {
+     "question_idx": 2,
+     "score": 2
+    },
+    {
+     "question_idx": 3,
+     "score": 2
+    },
+    {
+     "question_idx": 4,
+     "score": 2
+    },
+    {
+     "question_idx": 5,
+     "score": 0
+    },
+    {
+     "question_idx": 6,
+     "score": 2
+    },
+    {
+     "question_idx": 7,
+     "score": 2
+    },
+    {
+     "question_idx": 8,
+     "score": 2
+    },
+    {
+     "question_idx": 9,
+     "score": 2
+    },
+    {
+     "question_idx": 10,
+     "score": 2
+    },
+    {
+     "question_idx": 11,
+     "score": 2
+    },
+    {
+     "question_idx": 12,
+     "score": 2
+    },
+    {
+     "question_idx": 13,
+     "score": 2
+    },
+    {
+     "question_idx": 14,
+     "score": 2
+    },
+    {
+     "question_idx": 15,
+     "score": 2
+    },
+    {
+     "question_idx": 16,
+     "score": 2
+    },
+    {
+     "question_idx": 17,
+     "score": 2
+    },
+    {
+     "question_idx": 18,
+     "score": 1
+    },
+    {
+     "question_idx": 19,
+     "score": 2
+    },
+    {
+     "question_idx": 20,
+     "score": 2
+    },
+    {
+     "question_idx": 21,
+     "score": 2
+    },
+    {
+     "question_idx": 22,
+     "score": 2
+    },
+    {
+     "question_idx": 23,
+     "score": 1
+    },
+    {
+     "question_idx": 24,
+     "score": 2
+    },
+    {
+     "question_idx": 25,
+     "score": 1
+    },
+    {
+     "question_idx": 26,
+     "score": 2
+    },
+    {
+     "question_idx": 27,
+     "score": 2
+    },
+    {
+     "question_idx": 28,
+     "score": 2
+    },
+    {
+     "question_idx": 29,
+     "score": 2
+    }
+   ]
+  },
+  "steer_ru_ja_L24_a1_raw_all": {
+   "run": "L24_a1_raw_all/ru_to_ja",
+   "LFS_fasttext": 0.8666666666666667,
+   "OR_claude": 0.917,
+   "LSS_claude": 0.891,
+   "items": [
+    {
+     "question_idx": 0,
+     "score": 2
+    },
+    {
+     "question_idx": 1,
+     "score": 2
+    },
+    {
+     "question_idx": 2,
+     "score": 2
+    },
+    {
+     "question_idx": 3,
+     "score": 2
+    },
+    {
+     "question_idx": 4,
+     "score": 2
+    },
+    {
+     "question_idx": 5,
+     "score": 2
+    },
+    {
+     "question_idx": 6,
+     "score": 2
+    },
+    {
+     "question_idx": 7,
+     "score": 2
+    },
+    {
+     "question_idx": 8,
+     "score": 2
+    },
+    {
+     "question_idx": 9,
+     "score": 2
+    },
+    {
+     "question_idx": 10,
+     "score": 2
+    },
+    {
+     "question_idx": 11,
+     "score": 2
+    },
+    {
+     "question_idx": 12,
+     "score": 2
+    },
+    {
+     "question_idx": 13,
+     "score": 2
+    },
+    {
+     "question_idx": 14,
+     "score": 2
+    },
+    {
+     "question_idx": 15,
+     "score": 2
+    },
+    {
+     "question_idx": 16,
+     "score": 2
+    },
+    {
+     "question_idx": 17,
+     "score": 1
+    },
+    {
+     "question_idx": 18,
+     "score": 2
+    },
+    {
+     "question_idx": 19,
+     "score": 2
+    },
+    {
+     "question_idx": 20,
+     "score": 1
+    },
+    {
+     "question_idx": 21,
+     "score": 1
+    },
+    {
+     "question_idx": 22,
+     "score": 2
+    },
+    {
+     "question_idx": 23,
+     "score": 1
+    },
+    {
+     "question_idx": 24,
+     "score": 2
+    },
+    {
+     "question_idx": 25,
+     "score": 2
+    },
+    {
+     "question_idx": 26,
+     "score": 1
+    },
+    {
+     "question_idx": 27,
+     "score": 2
+    },
+    {
+     "question_idx": 28,
+     "score": 2
+    },
+    {
+     "question_idx": 29,
+     "score": 2
+    }
+   ]
+  }
+ }
+}

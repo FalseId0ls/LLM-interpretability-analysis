@@ -1,0 +1,319 @@
+[
+ {
+  "name": "L20_a1",
+  "layers": [
+   20
+  ],
+  "alpha": 1.0,
+  "pairs": [
+   "ar_to_es",
+   "de_to_es",
+   "en_to_es",
+   "fr_to_es",
+   "ja_to_es",
+   "zh_to_es",
+   "ru_to_es",
+   "hi_to_es",
+   "ko_to_es",
+   "ar_to_fr",
+   "de_to_fr",
+   "en_to_fr",
+   "es_to_fr",
+   "ja_to_fr",
+   "zh_to_fr",
+   "ru_to_fr",
+   "hi_to_fr",
+   "ko_to_fr",
+   "es_to_hi",
+   "es_to_ar",
+   "de_to_zh",
+   "fr_to_zh",
+   "de_to_hi",
+   "ar_to_ko",
+   "ja_to_ar",
+   "ja_to_en",
+   "ru_to_ar",
+   "de_to_ar",
+   "fr_to_ru",
+   "zh_to_ru",
+   "ko_to_ru"
+  ]
+ },
+ {
+  "name": "L20_a1.25",
+  "layers": [
+   20
+  ],
+  "alpha": 1.25,
+  "pairs": [
+   "ar_to_es",
+   "de_to_es",
+   "en_to_es",
+   "fr_to_es",
+   "ja_to_es",
+   "zh_to_es",
+   "ru_to_es",
+   "hi_to_es",
+   "ko_to_es",
+   "ar_to_fr",
+   "de_to_fr",
+   "en_to_fr",
+   "es_to_fr",
+   "ja_to_fr",
+   "zh_to_fr",
+   "ru_to_fr",
+   "hi_to_fr",
+   "ko_to_fr",
+   "es_to_hi",
+   "es_to_ar",
+   "de_to_zh",
+   "fr_to_zh",
+   "de_to_hi",
+   "ar_to_ko",
+   "ja_to_ar",
+   "ja_to_en",
+   "ru_to_ar",
+   "de_to_ar",
+   "fr_to_ru",
+   "zh_to_ru",
+   "ko_to_ru"
+  ]
+ },
+ {
+  "name": "L20_con-b0.5",
+  "layers": [
+   20
+  ],
+  "alpha": 1.0,
+  "beta": 0.5,
+  "neighbors": {
+   "ru": [
+    "bg",
+    "uk"
+   ],
+   "de": [
+    "en"
+   ],
+   "es": [
+    "gl",
+    "ca"
+   ],
+   "zh": [
+    "ja"
+   ],
+   "ja": [
+    "zh"
+   ]
+  },
+  "pairs": [
+   "ar_to_es",
+   "de_to_es",
+   "en_to_es",
+   "fr_to_es",
+   "ja_to_es",
+   "zh_to_es",
+   "ru_to_es",
+   "hi_to_es",
+   "ko_to_es",
+   "fr_to_ru",
+   "zh_to_ru",
+   "ko_to_ru"
+  ]
+ },
+ {
+  "name": "L20_cjk-b0.5",
+  "layers": [
+   20
+  ],
+  "alpha": 1.0,
+  "beta": 0.5,
+  "neighbors": {
+   "ru": [
+    "bg",
+    "uk"
+   ],
+   "de": [
+    "en"
+   ],
+   "es": [
+    "gl",
+    "ca"
+   ],
+   "zh": [
+    "ja"
+   ],
+   "ja": [
+    "zh"
+   ]
+  },
+  "pairs": [
+   "de_to_zh",
+   "fr_to_zh"
+  ]
+ },
+ {
+  "name": "L20_en-b0.25",
+  "layers": [
+   20
+  ],
+  "alpha": 1.0,
+  "beta": 0.25,
+  "neighbors": {
+   "zh": [
+    "en"
+   ],
+   "ja": [
+    "en"
+   ]
+  },
+  "pairs": [
+   "ar_to_zh",
+   "de_to_zh",
+   "en_to_zh",
+   "es_to_zh",
+   "fr_to_zh",
+   "ja_to_zh",
+   "ru_to_zh",
+   "hi_to_zh",
+   "ko_to_zh",
+   "ar_to_ja",
+   "de_to_ja",
+   "en_to_ja",
+   "es_to_ja",
+   "fr_to_ja",
+   "zh_to_ja",
+   "ru_to_ja",
+   "hi_to_ja",
+   "ko_to_ja"
+  ]
+ },
+ {
+  "name": "L20_en-b0.5",
+  "layers": [
+   20
+  ],
+  "alpha": 1.0,
+  "beta": 0.5,
+  "neighbors": {
+   "zh": [
+    "en"
+   ],
+   "ja": [
+    "en"
+   ]
+  },
+  "pairs": [
+   "ar_to_zh",
+   "de_to_zh",
+   "en_to_zh",
+   "es_to_zh",
+   "fr_to_zh",
+   "ja_to_zh",
+   "ru_to_zh",
+   "hi_to_zh",
+   "ko_to_zh",
+   "ar_to_ja",
+   "de_to_ja",
+   "en_to_ja",
+   "es_to_ja",
+   "fr_to_ja",
+   "zh_to_ja",
+   "ru_to_ja",
+   "hi_to_ja",
+   "ko_to_ja"
+  ]
+ },
+ {
+  "name": "L20_cjken-b0.5",
+  "layers": [
+   20
+  ],
+  "alpha": 1.0,
+  "beta": 0.5,
+  "neighbors": {
+   "zh": [
+    "ja",
+    "en"
+   ],
+   "ja": [
+    "zh",
+    "en"
+   ]
+  },
+  "pairs": [
+   "ar_to_zh",
+   "de_to_zh",
+   "en_to_zh",
+   "es_to_zh",
+   "fr_to_zh",
+   "ja_to_zh",
+   "ru_to_zh",
+   "hi_to_zh",
+   "ko_to_zh",
+   "ar_to_ja",
+   "de_to_ja",
+   "en_to_ja",
+   "es_to_ja",
+   "fr_to_ja",
+   "zh_to_ja",
+   "ru_to_ja",
+   "hi_to_ja",
+   "ko_to_ja"
+  ]
+ },
+ {
+  "name": "L19+L20_a0.5",
+  "layers": [
+   19,
+   20
+  ],
+  "alpha": 0.5,
+  "pairs": [
+   "ar_to_zh",
+   "de_to_zh",
+   "en_to_zh",
+   "es_to_zh",
+   "fr_to_zh",
+   "ja_to_zh",
+   "ru_to_zh",
+   "hi_to_zh",
+   "ko_to_zh",
+   "ar_to_ja",
+   "de_to_ja",
+   "en_to_ja",
+   "es_to_ja",
+   "fr_to_ja",
+   "zh_to_ja",
+   "ru_to_ja",
+   "hi_to_ja",
+   "ko_to_ja"
+  ]
+ },
+ {
+  "name": "L20_a0.9",
+  "layers": [
+   20
+  ],
+  "alpha": 0.9,
+  "pairs": [
+   "ar_to_zh",
+   "de_to_zh",
+   "en_to_zh",
+   "es_to_zh",
+   "fr_to_zh",
+   "ja_to_zh",
+   "ru_to_zh",
+   "hi_to_zh",
+   "ko_to_zh",
+   "ar_to_ja",
+   "de_to_ja",
+   "en_to_ja",
+   "es_to_ja",
+   "fr_to_ja",
+   "zh_to_ja",
+   "ru_to_ja",
+   "hi_to_ja",
+   "ko_to_ja"
+  ]
+ }
+]

@@ -1,0 +1,72 @@
+[
+ {
+  "name": "L19_a1",
+  "layers": [
+   19
+  ],
+  "alpha": 1.0,
+  "pairs": [
+   "ru_to_zh",
+   "ja_to_zh",
+   "es_to_zh",
+   "ar_to_ja",
+   "ru_to_ja",
+   "hi_to_ja",
+   "hi_to_zh",
+   "es_to_ja",
+   "en_to_zh",
+   "zh_to_ja",
+   "en_to_ja",
+   "ko_to_hi",
+   "de_to_zh",
+   "de_to_ja",
+   "ja_to_ar",
+   "fr_to_ja",
+   "hi_to_de",
+   "ar_to_zh",
+   "ko_to_ja",
+   "es_to_ar"
+  ]
+ },
+ {
+  "name": "L21_a1",
+  "layers": [
+   21
+  ],
+  "alpha": 1.0,
+  "pairs": [
+   "ru_to_zh",
+   "ja_to_zh",
+   "es_to_zh",
+   "ar_to_ja",
+   "ru_to_ja",
+   "hi_to_ja",
+   "hi_to_zh",
+   "es_to_ja",
+   "en_to_zh",
+   "zh_to_ja",
+   "en_to_ja",
+   "ko_to_hi",
+   "de_to_zh",
+   "de_to_ja",
+   "ja_to_ar",
+   "fr_to_ja",
+   "hi_to_de",
+   "ar_to_zh",
+   "ko_to_ja",
+   "es_to_ar"
+  ]
+ },
+ {
+  "name": "L20_a0.75",
+  "layers": [
+   20
+  ],
+  "alpha": 0.75,
+  "pairs": [
+   "ru_to_ja",
+   "hi_to_ja",
+   "fr_to_ja"
+  ]
+ }
+]

@@ -1,0 +1,163 @@
+[
+ {
+  "name": "L20_a1",
+  "layers": [
+   20
+  ],
+  "alpha": 1.0,
+  "pairs": [
+   "ar_to_ja",
+   "de_to_ja",
+   "en_to_ja",
+   "es_to_ja",
+   "zh_to_ja",
+   "ko_to_ja",
+   "es_to_ru",
+   "ja_to_ru",
+   "en_to_ru",
+   "de_to_ru",
+   "ar_to_de",
+   "es_to_de",
+   "fr_to_de",
+   "ru_to_de",
+   "hi_to_de",
+   "zh_to_de",
+   "en_to_ar",
+   "fr_to_ar",
+   "ko_to_ar",
+   "ar_to_en",
+   "de_to_en",
+   "es_to_en",
+   "fr_to_en",
+   "zh_to_en",
+   "ru_to_en",
+   "hi_to_en",
+   "ko_to_en",
+   "ar_to_hi",
+   "ja_to_hi",
+   "ru_to_hi",
+   "ko_to_hi",
+   "de_to_ko",
+   "es_to_ko",
+   "fr_to_ko",
+   "ja_to_ko",
+   "hi_to_ko"
+  ]
+ },
+ {
+  "name": "L20_a1.25",
+  "layers": [
+   20
+  ],
+  "alpha": 1.25,
+  "pairs": [
+   "ar_to_de",
+   "es_to_de",
+   "fr_to_de",
+   "ru_to_de",
+   "hi_to_de",
+   "zh_to_de",
+   "en_to_ar",
+   "fr_to_ar",
+   "ko_to_ar",
+   "ar_to_en",
+   "de_to_en",
+   "es_to_en",
+   "fr_to_en",
+   "zh_to_en",
+   "ru_to_en",
+   "hi_to_en",
+   "ko_to_en",
+   "ar_to_hi",
+   "ja_to_hi",
+   "ru_to_hi",
+   "ko_to_hi",
+   "de_to_ko",
+   "es_to_ko",
+   "fr_to_ko",
+   "ja_to_ko",
+   "hi_to_ko"
+  ]
+ },
+ {
+  "name": "L20_con-b0.5",
+  "layers": [
+   20
+  ],
+  "alpha": 1.0,
+  "beta": 0.5,
+  "neighbors": {
+   "ru": [
+    "bg",
+    "uk"
+   ],
+   "de": [
+    "en"
+   ],
+   "ja": [
+    "zh"
+   ],
+   "zh": [
+    "ja"
+   ]
+  },
+  "pairs": [
+   "es_to_ru",
+   "ja_to_ru",
+   "en_to_ru",
+   "de_to_ru",
+   "ar_to_de",
+   "es_to_de",
+   "fr_to_de",
+   "ru_to_de",
+   "hi_to_de",
+   "zh_to_de"
+  ]
+ },
+ {
+  "name": "L20_cjk-b0.5",
+  "layers": [
+   20
+  ],
+  "alpha": 1.0,
+  "beta": 0.5,
+  "neighbors": {
+   "ru": [
+    "bg",
+    "uk"
+   ],
+   "de": [
+    "en"
+   ],
+   "ja": [
+    "zh"
+   ],
+   "zh": [
+    "ja"
+   ]
+  },
+  "pairs": [
+   "ar_to_ja",
+   "de_to_ja",
+   "en_to_ja",
+   "es_to_ja",
+   "zh_to_ja",
+   "ko_to_ja"
+  ]
+ },
+ {
+  "name": "L20_a0.75",
+  "layers": [
+   20
+  ],
+  "alpha": 0.75,
+  "pairs": [
+   "ar_to_ja",
+   "de_to_ja",
+   "en_to_ja",
+   "es_to_ja",
+   "zh_to_ja",
+   "ko_to_ja"
+  ]
+ }
+]
