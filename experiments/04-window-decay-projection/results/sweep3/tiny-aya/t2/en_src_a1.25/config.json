@@ -1,0 +1,26 @@
+[
+ {
+  "name": "en_src_a1.25",
+  "pairs": [
+   "en_to_cs",
+   "en_to_mt",
+   "en_to_no",
+   "en_to_sw",
+   "en_to_tr",
+   "en_to_vi"
+  ],
+  "targets": [
+   "cs",
+   "mt",
+   "no",
+   "sw",
+   "tr",
+   "vi"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1.25,
+  "neighbors_used": []
+ }
+]

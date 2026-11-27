@@ -1,0 +1,20 @@
+[
+ {
+  "name": "spread12_16",
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "th",
+   "tr",
+   "fa"
+  ],
+  "layers": [
+   12,
+   14,
+   16
+  ],
+  "alpha": 0.4,
+  "neighbors_used": []
+ }
+]

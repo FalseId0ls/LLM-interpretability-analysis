@@ -1,0 +1,30 @@
+[
+ {
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "th",
+   "tr",
+   "fa"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "proj16_nb",
+  "mode": "project",
+  "neighbors": {
+   "mt": [
+    "it"
+   ],
+   "sw": [
+    "tn"
+   ],
+   "fa": [
+    "prs"
+   ]
+  },
+  "neighbors_used": []
+ }
+]

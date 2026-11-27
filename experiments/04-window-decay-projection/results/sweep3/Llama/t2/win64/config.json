@@ -1,0 +1,19 @@
+[
+ {
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "th",
+   "tr",
+   "fa"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "win64",
+  "window": 64,
+  "neighbors_used": []
+ }
+]

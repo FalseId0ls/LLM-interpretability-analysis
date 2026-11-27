@@ -1,0 +1,20 @@
+[
+ {
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "th",
+   "tr",
+   "fa"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "proj16_win32",
+  "mode": "project",
+  "window": 32,
+  "neighbors_used": []
+ }
+]

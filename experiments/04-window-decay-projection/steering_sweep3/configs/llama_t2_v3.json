@@ -1,0 +1,182 @@
+[
+ {
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "th",
+   "tr",
+   "fa"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "win16",
+  "window": 16
+ },
+ {
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "th",
+   "tr",
+   "fa"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "win32",
+  "window": 32
+ },
+ {
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "th",
+   "tr",
+   "fa"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "win64",
+  "window": 64
+ },
+ {
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "th",
+   "tr",
+   "fa"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "dec64",
+  "decay": {
+   "steps": 64,
+   "floor": 0.3
+  }
+ },
+ {
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "th",
+   "tr",
+   "fa"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "dec128",
+  "decay": {
+   "steps": 128,
+   "floor": 0.3
+  }
+ },
+ {
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "th",
+   "tr",
+   "fa"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "proj16",
+  "mode": "project"
+ },
+ {
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "th",
+   "tr",
+   "fa"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "proj16_nb",
+  "mode": "project",
+  "neighbors": {
+   "mt": [
+    "it"
+   ],
+   "sw": [
+    "tn"
+   ],
+   "fa": [
+    "prs"
+   ]
+  }
+ },
+ {
+  "name": "spread12_16",
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "th",
+   "tr",
+   "fa"
+  ],
+  "layers": [
+   12,
+   14,
+   16
+  ],
+  "alpha": 0.4
+ },
+ {
+  "name": "spread14_18",
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "th",
+   "tr",
+   "fa"
+  ],
+  "layers": [
+   14,
+   16,
+   18
+  ],
+  "alpha": 0.4
+ },
+ {
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "th",
+   "tr",
+   "fa"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "proj16_win32",
+  "mode": "project",
+  "window": 32
+ }
+]

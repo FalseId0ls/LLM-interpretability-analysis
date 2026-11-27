@@ -1,0 +1,49 @@
+[
+ {
+  "targets": [
+   "sw",
+   "mt",
+   "no",
+   "tr",
+   "cs",
+   "fa",
+   "vi"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "neighbors": {
+   "sw": [
+    "en",
+    "sn"
+   ],
+   "mt": [
+    "en",
+    "it"
+   ],
+   "no": [
+    "da",
+    "en"
+   ],
+   "tr": [
+    "en"
+   ],
+   "cs": [
+    "sk",
+    "en"
+   ],
+   "fa": [
+    "prs"
+   ],
+   "vi": [
+    "en"
+   ]
+  },
+  "name": "proj16_nb",
+  "mode": "project",
+  "neighbors_used": [
+   "en"
+  ]
+ }
+]

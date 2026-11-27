@@ -1,0 +1,97 @@
+[
+ {
+  "targets": [
+   "ja"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "ja_con_zh_en",
+  "beta": 0.5,
+  "neighbors": {
+   "ja": [
+    "zh",
+    "en"
+   ]
+  }
+ },
+ {
+  "targets": [
+   "ja"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "ja_latin0.25",
+  "extra": [
+   {
+    "against": "en",
+    "frac": 0.8,
+    "alpha": 0.25
+   }
+  ]
+ },
+ {
+  "targets": [
+   "ja"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "ja_latin0.5",
+  "extra": [
+   {
+    "against": "en",
+    "frac": 0.8,
+    "alpha": 0.5
+   }
+  ]
+ },
+ {
+  "targets": [
+   "ja"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "ja_proj",
+  "mode": "project",
+  "neighbors": {
+   "ja": [
+    "zh",
+    "en"
+   ]
+  }
+ },
+ {
+  "targets": [
+   "ja"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "ja_win32",
+  "window": 32
+ },
+ {
+  "name": "de_en",
+  "targets": [
+   "de"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "de": [
+    "en"
+   ]
+  }
+ }
+]

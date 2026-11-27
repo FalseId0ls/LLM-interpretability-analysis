@@ -1,0 +1,22 @@
+[
+ {
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "th",
+   "tr",
+   "fa"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "dec128",
+  "decay": {
+   "steps": 128,
+   "floor": 0.3
+  },
+  "neighbors_used": []
+ }
+]
