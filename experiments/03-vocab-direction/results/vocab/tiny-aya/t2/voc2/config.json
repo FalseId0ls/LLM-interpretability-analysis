@@ -1,0 +1,49 @@
+[
+ {
+  "targets": [
+   "sw",
+   "mt",
+   "tr"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "sw": [
+    "en",
+    "sn"
+   ],
+   "mt": [
+    "en",
+    "it"
+   ],
+   "tr": [
+    "en"
+   ]
+  },
+  "name": "voc2",
+  "vocab": {
+   "against": {
+    "sw": [
+     "en",
+     "sn"
+    ],
+    "mt": [
+     "en",
+     "it"
+    ],
+    "tr": [
+     "en"
+    ]
+   },
+   "delta": 2,
+   "top": 300
+  },
+  "vocab_layer": 35,
+  "neighbors_used": [
+   "en"
+  ]
+ }
+]

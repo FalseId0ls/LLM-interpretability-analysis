@@ -1,0 +1,175 @@
+[
+ {
+  "targets": [
+   "sw",
+   "mt",
+   "tr"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "sw": [
+    "en",
+    "sn"
+   ],
+   "mt": [
+    "en",
+    "it"
+   ],
+   "tr": [
+    "en"
+   ]
+  },
+  "name": "voc1",
+  "vocab": {
+   "against": {
+    "sw": [
+     "en",
+     "sn"
+    ],
+    "mt": [
+     "en",
+     "it"
+    ],
+    "tr": [
+     "en"
+    ]
+   },
+   "delta": 1,
+   "top": 300
+  }
+ },
+ {
+  "targets": [
+   "sw",
+   "mt",
+   "tr"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "sw": [
+    "en",
+    "sn"
+   ],
+   "mt": [
+    "en",
+    "it"
+   ],
+   "tr": [
+    "en"
+   ]
+  },
+  "name": "voc2",
+  "vocab": {
+   "against": {
+    "sw": [
+     "en",
+     "sn"
+    ],
+    "mt": [
+     "en",
+     "it"
+    ],
+    "tr": [
+     "en"
+    ]
+   },
+   "delta": 2,
+   "top": 300
+  }
+ },
+ {
+  "targets": [
+   "sw",
+   "mt",
+   "tr"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "sw": [
+    "en",
+    "sn"
+   ],
+   "mt": [
+    "en",
+    "it"
+   ],
+   "tr": [
+    "en"
+   ]
+  },
+  "name": "voc4",
+  "vocab": {
+   "against": {
+    "sw": [
+     "en",
+     "sn"
+    ],
+    "mt": [
+     "en",
+     "it"
+    ],
+    "tr": [
+     "en"
+    ]
+   },
+   "delta": 4,
+   "top": 300
+  }
+ },
+ {
+  "targets": [
+   "sw",
+   "mt",
+   "tr"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "sw": [
+    "en",
+    "sn"
+   ],
+   "mt": [
+    "en",
+    "it"
+   ],
+   "tr": [
+    "en"
+   ]
+  },
+  "name": "voc2_mid",
+  "vocab": {
+   "against": {
+    "sw": [
+     "en",
+     "sn"
+    ],
+    "mt": [
+     "en",
+     "it"
+    ],
+    "tr": [
+     "en"
+    ]
+   },
+   "delta": 2,
+   "top": 300,
+   "frac": 0.75
+  }
+ }
+]

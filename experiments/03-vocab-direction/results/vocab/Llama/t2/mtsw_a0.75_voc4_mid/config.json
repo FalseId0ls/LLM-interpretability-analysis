@@ -1,0 +1,30 @@
+[
+ {
+  "targets": [
+   "mt",
+   "sw"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 0.75,
+  "name": "mtsw_a0.75_voc4_mid",
+  "vocab": {
+   "against": {
+    "mt": [
+     "it",
+     "en"
+    ],
+    "sw": [
+     "tn",
+     "en"
+    ]
+   },
+   "delta": 4,
+   "top": 300,
+   "frac": 0.75
+  },
+  "vocab_layer": 23,
+  "neighbors_used": []
+ }
+]

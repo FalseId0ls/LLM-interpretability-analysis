@@ -1,0 +1,29 @@
+[
+ {
+  "name": "mtsw_L14_voc2",
+  "targets": [
+   "mt",
+   "sw"
+  ],
+  "layers": [
+   14
+  ],
+  "alpha": 1,
+  "vocab": {
+   "against": {
+    "mt": [
+     "it",
+     "en"
+    ],
+    "sw": [
+     "tn",
+     "en"
+    ]
+   },
+   "delta": 2,
+   "top": 300
+  },
+  "vocab_layer": 31,
+  "neighbors_used": []
+ }
+]

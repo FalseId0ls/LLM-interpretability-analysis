@@ -1,0 +1,32 @@
+[
+ {
+  "targets": [
+   "fa"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "fa": [
+    "prs"
+   ]
+  },
+  "name": "fa_voc2_mid",
+  "vocab": {
+   "against": {
+    "fa": [
+     "prs"
+    ]
+   },
+   "delta": 2,
+   "top": 300,
+   "frac": 0.75
+  },
+  "vocab_layer": 23,
+  "neighbors_used": [
+   "prs"
+  ]
+ }
+]

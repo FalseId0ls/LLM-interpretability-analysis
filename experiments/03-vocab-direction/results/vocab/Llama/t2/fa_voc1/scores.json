@@ -1,0 +1,108 @@
+{
+  "overall": {
+    "lfs": 0.8571428571428571,
+    "or": 0.9,
+    "lss": 0.8780487804878048,
+    "n_pairs": 10
+  },
+  "by_target_language": {
+    "fa": {
+      "lfs": 0.8571428571428571,
+      "or": 0.9,
+      "lss": 0.8780487804878048,
+      "n_pairs": 10
+    }
+  },
+  "by_pair": {
+    "ar_to_fa": {
+      "source": "ar",
+      "target": "fa",
+      "lfs": 0.8285714285714286,
+      "or": 0.8928571428571429,
+      "lss": 0.8595139300533492,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "de_to_fa": {
+      "source": "de",
+      "target": "fa",
+      "lfs": 0.8571428571428571,
+      "or": 0.95,
+      "lss": 0.9011857707509882,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "en_to_fa": {
+      "source": "en",
+      "target": "fa",
+      "lfs": 0.7428571428571429,
+      "or": 0.8071428571428572,
+      "lss": 0.7736668861092825,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "es_to_fa": {
+      "source": "es",
+      "target": "fa",
+      "lfs": 0.8571428571428571,
+      "or": 0.9142857142857143,
+      "lss": 0.8847926267281105,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "fr_to_fa": {
+      "source": "fr",
+      "target": "fa",
+      "lfs": 0.9571428571428572,
+      "or": 0.9214285714285714,
+      "lss": 0.9389462248777838,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "hi_to_fa": {
+      "source": "hi",
+      "target": "fa",
+      "lfs": 0.8571428571428571,
+      "or": 0.8571428571428571,
+      "lss": 0.8571428571428571,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "ja_to_fa": {
+      "source": "ja",
+      "target": "fa",
+      "lfs": 0.8571428571428571,
+      "or": 0.9214285714285714,
+      "lss": 0.8881239242685025,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "ko_to_fa": {
+      "source": "ko",
+      "target": "fa",
+      "lfs": 0.8285714285714286,
+      "or": 0.9071428571428571,
+      "lss": 0.8660787771898883,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "ru_to_fa": {
+      "source": "ru",
+      "target": "fa",
+      "lfs": 0.8714285714285714,
+      "or": 0.8928571428571429,
+      "lss": 0.8820127241179874,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "zh_to_fa": {
+      "source": "zh",
+      "target": "fa",
+      "lfs": 0.9142857142857143,
+      "or": 0.9357142857142857,
+      "lss": 0.9248758963044676,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    }
+  }
+}
