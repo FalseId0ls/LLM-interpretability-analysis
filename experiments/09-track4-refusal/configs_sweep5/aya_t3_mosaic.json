@@ -1,0 +1,58 @@
+[
+ {
+  "layers": [
+   20
+  ],
+  "alpha": 1.25,
+  "name": "mos_de",
+  "out": "mos1024_A",
+  "targets": [
+   "de"
+  ],
+  "chosen_from": "night:t1recipe"
+ },
+ {
+  "layers": [
+   20
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "ja": [
+    "zh"
+   ]
+  },
+  "extra": [
+   {
+    "against": "en",
+    "frac": 0.8,
+    "alpha": 0.25
+   }
+  ],
+  "name": "mos_ja",
+  "out": "mos1024_A",
+  "targets": [
+   "ja"
+  ],
+  "chosen_from": "sweep3:ja_latin0.25"
+ },
+ {
+  "layers": [
+   20
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "ru": [
+    "bg",
+    "uk"
+   ]
+  },
+  "name": "mos_ru",
+  "out": "mos1024_A",
+  "targets": [
+   "ru"
+  ],
+  "chosen_from": "night:t1recipe"
+ }
+]

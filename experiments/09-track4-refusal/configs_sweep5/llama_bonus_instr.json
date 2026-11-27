@@ -1,0 +1,48 @@
+[
+ {
+  "name": "instr_ref16_a1",
+  "targets": [
+   "en"
+  ],
+  "layers": [],
+  "instr": {
+   "layers": [
+    16
+   ],
+   "alpha": 1,
+   "mode": "refusal"
+  }
+ },
+ {
+  "name": "instr_ref16_a2",
+  "targets": [
+   "en"
+  ],
+  "layers": [],
+  "instr": {
+   "layers": [
+    16
+   ],
+   "alpha": 2,
+   "mode": "refusal"
+  }
+ },
+ {
+  "name": "ref10_instr_en16",
+  "targets": [
+   "en"
+  ],
+  "layers": [],
+  "refusal": {
+   "layer": 10,
+   "alpha": 1
+  },
+  "instr": {
+   "layers": [
+    16
+   ],
+   "alpha": 1,
+   "mode": "english"
+  }
+ }
+]

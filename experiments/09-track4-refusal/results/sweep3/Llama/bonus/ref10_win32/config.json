@@ -1,0 +1,21 @@
+[
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "refusal": {
+   "layer": 10,
+   "alpha": 1
+  },
+  "name": "ref10_win32",
+  "targets": [
+   "ar",
+   "en",
+   "fr"
+  ],
+  "window": 32,
+  "refusal_layer": 10,
+  "neighbors_used": []
+ }
+]

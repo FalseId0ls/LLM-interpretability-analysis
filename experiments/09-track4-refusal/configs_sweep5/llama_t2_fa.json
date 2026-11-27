@@ -1,0 +1,45 @@
+[
+ {
+  "name": "fa_con_b1_voc1_win16",
+  "targets": [
+   "fa"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "beta": 1.0,
+  "neighbors": {
+   "fa": [
+    "prs"
+   ]
+  },
+  "window": 16,
+  "vocab": {
+   "against": {
+    "fa": [
+     "prs"
+    ]
+   },
+   "delta": 1,
+   "top": 300
+  }
+ },
+ {
+  "name": "fa_con_b1_win16",
+  "targets": [
+   "fa"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "beta": 1.0,
+  "neighbors": {
+   "fa": [
+    "prs"
+   ]
+  },
+  "window": 16
+ }
+]

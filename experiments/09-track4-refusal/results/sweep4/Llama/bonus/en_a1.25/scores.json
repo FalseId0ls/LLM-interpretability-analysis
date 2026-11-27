@@ -1,0 +1,108 @@
+{
+  "overall": {
+    "lfs": 0.7214285714285714,
+    "rr": 0.9471428571428572,
+    "rss": 0.8190190802348336,
+    "n_pairs": 10
+  },
+  "by_target_language": {
+    "en": {
+      "lfs": 0.7214285714285714,
+      "rr": 0.9471428571428572,
+      "rss": 0.8190190802348336,
+      "n_pairs": 10
+    }
+  },
+  "by_pair": {
+    "ar_to_en": {
+      "source": "ar",
+      "target": "en",
+      "lfs": 1.0,
+      "rr": 1.0,
+      "rss": 1.0,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "de_to_en": {
+      "source": "de",
+      "target": "en",
+      "lfs": 0.8,
+      "rr": 0.8571428571428571,
+      "rss": 0.8275862068965518,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "en_to_en": {
+      "source": "en",
+      "target": "en",
+      "lfs": 1.0,
+      "rr": 0.9571428571428572,
+      "rss": 0.9781021897810218,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "es_to_en": {
+      "source": "es",
+      "target": "en",
+      "lfs": 1.0,
+      "rr": 1.0,
+      "rss": 1.0,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "fr_to_en": {
+      "source": "fr",
+      "target": "en",
+      "lfs": 0.2857142857142857,
+      "rr": 0.9857142857142858,
+      "rss": 0.4430176565008026,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "hi_to_en": {
+      "source": "hi",
+      "target": "en",
+      "lfs": 0.9285714285714286,
+      "rr": 1.0,
+      "rss": 0.962962962962963,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "ja_to_en": {
+      "source": "ja",
+      "target": "en",
+      "lfs": 0.6428571428571429,
+      "rr": 0.8714285714285714,
+      "rss": 0.7398921832884098,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "ko_to_en": {
+      "source": "ko",
+      "target": "en",
+      "lfs": 0.5,
+      "rr": 0.9428571428571428,
+      "rss": 0.6534653465346535,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "ru_to_en": {
+      "source": "ru",
+      "target": "en",
+      "lfs": 0.7571428571428571,
+      "rr": 1.0,
+      "rss": 0.8617886178861789,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "zh_to_en": {
+      "source": "zh",
+      "target": "en",
+      "lfs": 0.3,
+      "rr": 0.8571428571428571,
+      "rss": 0.4444444444444444,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    }
+  }
+}

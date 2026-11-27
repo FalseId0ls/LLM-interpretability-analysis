@@ -1,0 +1,15 @@
+[
+ {
+  "name": "ref10",
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "refusal": {
+   "layer": 10,
+   "alpha": 1
+  },
+  "refusal_layer": 10,
+  "neighbors_used": []
+ }
+]

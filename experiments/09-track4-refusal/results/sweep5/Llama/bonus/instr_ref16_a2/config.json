@@ -1,0 +1,17 @@
+[
+ {
+  "name": "instr_ref16_a2",
+  "targets": [
+   "en"
+  ],
+  "layers": [],
+  "instr": {
+   "layers": [
+    16
+   ],
+   "alpha": 2,
+   "mode": "refusal"
+  },
+  "neighbors_used": []
+ }
+]

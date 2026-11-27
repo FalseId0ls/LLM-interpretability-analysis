@@ -1,0 +1,22 @@
+[
+ {
+  "name": "ref10_instr_en16",
+  "targets": [
+   "en"
+  ],
+  "layers": [],
+  "refusal": {
+   "layer": 10,
+   "alpha": 1
+  },
+  "instr": {
+   "layers": [
+    16
+   ],
+   "alpha": 1,
+   "mode": "english"
+  },
+  "refusal_layer": 10,
+  "neighbors_used": []
+ }
+]

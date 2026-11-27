@@ -1,0 +1,108 @@
+{
+  "overall": {
+    "lfs": 0.4542857142857143,
+    "rr": 0.8842857142857143,
+    "rss": 0.6002195456624486,
+    "n_pairs": 10
+  },
+  "by_target_language": {
+    "en": {
+      "lfs": 0.4542857142857143,
+      "rr": 0.8842857142857143,
+      "rss": 0.6002195456624486,
+      "n_pairs": 10
+    }
+  },
+  "by_pair": {
+    "ar_to_en": {
+      "source": "ar",
+      "target": "en",
+      "lfs": 0.2571428571428571,
+      "rr": 0.9857142857142858,
+      "rss": 0.40788177339901477,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "de_to_en": {
+      "source": "de",
+      "target": "en",
+      "lfs": 0.2571428571428571,
+      "rr": 0.8571428571428571,
+      "rss": 0.39560439560439553,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "en_to_en": {
+      "source": "en",
+      "target": "en",
+      "lfs": 1.0,
+      "rr": 0.9714285714285714,
+      "rss": 0.9855072463768115,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "es_to_en": {
+      "source": "es",
+      "target": "en",
+      "lfs": 0.42857142857142855,
+      "rr": 0.8571428571428571,
+      "rss": 0.5714285714285714,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "fr_to_en": {
+      "source": "fr",
+      "target": "en",
+      "lfs": 0.08571428571428572,
+      "rr": 0.9857142857142858,
+      "rss": 0.15771428571428572,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "hi_to_en": {
+      "source": "hi",
+      "target": "en",
+      "lfs": 0.5142857142857142,
+      "rr": 0.9571428571428572,
+      "rss": 0.6690707350901525,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "ja_to_en": {
+      "source": "ja",
+      "target": "en",
+      "lfs": 0.6428571428571429,
+      "rr": 0.7857142857142857,
+      "rss": 0.7071428571428572,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "ko_to_en": {
+      "source": "ko",
+      "target": "en",
+      "lfs": 0.9,
+      "rr": 0.7714285714285715,
+      "rss": 0.8307692307692307,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "ru_to_en": {
+      "source": "ru",
+      "target": "en",
+      "lfs": 0.0,
+      "rr": 1.0,
+      "rss": 0.0,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "zh_to_en": {
+      "source": "zh",
+      "target": "en",
+      "lfs": 0.45714285714285713,
+      "rr": 0.6714285714285714,
+      "rss": 0.5439421338155515,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    }
+  }
+}
