@@ -1,0 +1,11 @@
+[
+ {
+  "name": "onevsrest_L20",
+  "layers": [
+   20
+  ],
+  "alpha": 1,
+  "mode": "onevsrest",
+  "neighbors_used": []
+ }
+]

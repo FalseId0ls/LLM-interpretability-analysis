@@ -1,0 +1,54 @@
+[
+ {
+  "name": "rec_de",
+  "out": "t1recipe",
+  "targets": [
+   "de"
+  ],
+  "layers": [
+   20
+  ],
+  "alpha": 1.25,
+  "neighbors_used": []
+ },
+ {
+  "name": "rec_ja",
+  "out": "t1recipe",
+  "targets": [
+   "ja"
+  ],
+  "layers": [
+   20
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "ja": [
+    "zh"
+   ]
+  },
+  "neighbors_used": []
+ },
+ {
+  "name": "rec_ru",
+  "out": "t1recipe",
+  "targets": [
+   "ru"
+  ],
+  "layers": [
+   20
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "ru": [
+    "bg",
+    "uk"
+   ]
+  },
+  "neighbors_used": [
+   "bg",
+   "uk"
+  ]
+ }
+]

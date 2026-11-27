@@ -1,0 +1,26 @@
+[
+ {
+  "targets": [
+   "ja"
+  ],
+  "layers": [
+   20
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "name": "ja_latin0.25",
+  "neighbors": {
+   "ja": [
+    "zh"
+   ]
+  },
+  "extra": [
+   {
+    "against": "en",
+    "frac": 0.8,
+    "alpha": 0.25
+   }
+  ],
+  "neighbors_used": []
+ }
+]

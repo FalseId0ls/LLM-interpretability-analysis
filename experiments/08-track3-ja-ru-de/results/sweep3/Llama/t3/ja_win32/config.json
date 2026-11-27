@@ -1,0 +1,14 @@
+[
+ {
+  "targets": [
+   "ja"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "ja_win32",
+  "window": 32,
+  "neighbors_used": []
+ }
+]

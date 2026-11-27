@@ -1,0 +1,13 @@
+[
+ {
+  "name": "ja_L16",
+  "targets": [
+   "ja"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "neighbors_used": []
+ }
+]

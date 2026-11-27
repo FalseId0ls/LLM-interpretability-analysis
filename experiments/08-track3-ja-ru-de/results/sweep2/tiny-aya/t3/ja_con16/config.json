@@ -1,0 +1,19 @@
+[
+ {
+  "name": "ja_con16",
+  "targets": [
+   "ja"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "ja": [
+    "zh"
+   ]
+  },
+  "neighbors_used": []
+ }
+]

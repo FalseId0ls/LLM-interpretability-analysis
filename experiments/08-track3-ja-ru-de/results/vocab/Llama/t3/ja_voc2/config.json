@@ -1,0 +1,23 @@
+[
+ {
+  "targets": [
+   "ja"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "ja_voc2",
+  "vocab": {
+   "against": {
+    "ja": [
+     "en"
+    ]
+   },
+   "delta": 2,
+   "top": 300
+  },
+  "vocab_layer": 31,
+  "neighbors_used": []
+ }
+]

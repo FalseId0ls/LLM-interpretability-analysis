@@ -1,0 +1,21 @@
+[
+ {
+  "name": "de_en",
+  "targets": [
+   "de"
+  ],
+  "layers": [
+   20
+  ],
+  "alpha": 1.25,
+  "beta": 0.5,
+  "neighbors": {
+   "de": [
+    "en"
+   ]
+  },
+  "neighbors_used": [
+   "en"
+  ]
+ }
+]

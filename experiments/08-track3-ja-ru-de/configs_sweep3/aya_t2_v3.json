@@ -1,0 +1,202 @@
+[
+ {
+  "targets": [
+   "sw",
+   "mt",
+   "no",
+   "tr",
+   "cs",
+   "fa",
+   "vi"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "neighbors": {
+   "sw": [
+    "en",
+    "sn"
+   ],
+   "mt": [
+    "en",
+    "it"
+   ],
+   "no": [
+    "da",
+    "en"
+   ],
+   "tr": [
+    "en"
+   ],
+   "cs": [
+    "sk",
+    "en"
+   ],
+   "fa": [
+    "prs"
+   ],
+   "vi": [
+    "en"
+   ]
+  },
+  "name": "con16_b0.25",
+  "beta": 0.25
+ },
+ {
+  "targets": [
+   "sw",
+   "mt",
+   "no",
+   "tr",
+   "cs",
+   "fa",
+   "vi"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "neighbors": {
+   "sw": [
+    "en",
+    "sn"
+   ],
+   "mt": [
+    "en",
+    "it"
+   ],
+   "no": [
+    "da",
+    "en"
+   ],
+   "tr": [
+    "en"
+   ],
+   "cs": [
+    "sk",
+    "en"
+   ],
+   "fa": [
+    "prs"
+   ],
+   "vi": [
+    "en"
+   ]
+  },
+  "name": "con16_b1",
+  "beta": 1.0
+ },
+ {
+  "targets": [
+   "sw",
+   "mt",
+   "no",
+   "tr",
+   "cs",
+   "fa",
+   "vi"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "neighbors": {
+   "sw": [
+    "en",
+    "sn"
+   ],
+   "mt": [
+    "en",
+    "it"
+   ],
+   "no": [
+    "da",
+    "en"
+   ],
+   "tr": [
+    "en"
+   ],
+   "cs": [
+    "sk",
+    "en"
+   ],
+   "fa": [
+    "prs"
+   ],
+   "vi": [
+    "en"
+   ]
+  },
+  "name": "proj16_nb",
+  "mode": "project"
+ },
+ {
+  "targets": [
+   "sw",
+   "mt",
+   "no",
+   "tr",
+   "cs",
+   "fa",
+   "vi"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "neighbors": {
+   "sw": [
+    "en",
+    "sn"
+   ],
+   "mt": [
+    "en",
+    "it"
+   ],
+   "no": [
+    "da",
+    "en"
+   ],
+   "tr": [
+    "en"
+   ],
+   "cs": [
+    "sk",
+    "en"
+   ],
+   "fa": [
+    "prs"
+   ],
+   "vi": [
+    "en"
+   ]
+  },
+  "name": "con16_win32",
+  "beta": 0.5,
+  "window": 32
+ },
+ {
+  "name": "en_src_a1.25",
+  "pairs": [
+   "en_to_cs",
+   "en_to_mt",
+   "en_to_no",
+   "en_to_sw",
+   "en_to_tr",
+   "en_to_vi"
+  ],
+  "targets": [
+   "cs",
+   "mt",
+   "no",
+   "sw",
+   "tr",
+   "vi"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1.25
+ }
+]

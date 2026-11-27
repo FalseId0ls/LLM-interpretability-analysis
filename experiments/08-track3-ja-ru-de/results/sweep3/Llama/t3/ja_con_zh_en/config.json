@@ -1,0 +1,22 @@
+[
+ {
+  "targets": [
+   "ja"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "ja_con_zh_en",
+  "beta": 0.5,
+  "neighbors": {
+   "ja": [
+    "zh",
+    "en"
+   ]
+  },
+  "neighbors_used": [
+   "en"
+  ]
+ }
+]

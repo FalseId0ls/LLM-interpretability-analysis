@@ -1,0 +1,30 @@
+[
+ {
+  "targets": [
+   "ja"
+  ],
+  "layers": [
+   20
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "ja": [
+    "zh"
+   ]
+  },
+  "name": "ja_voc2_enzh",
+  "vocab": {
+   "against": {
+    "ja": [
+     "en",
+     "zh"
+    ]
+   },
+   "delta": 2,
+   "top": 300
+  },
+  "vocab_layer": 35,
+  "neighbors_used": []
+ }
+]
