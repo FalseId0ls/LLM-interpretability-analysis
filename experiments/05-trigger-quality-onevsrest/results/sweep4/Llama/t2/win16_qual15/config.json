@@ -1,0 +1,22 @@
+[
+ {
+  "name": "win16_qual15",
+  "targets": [
+   "mt",
+   "sw"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "window": 16,
+  "quality": {
+   "layers": [
+    15
+   ],
+   "alpha": 1,
+   "machine": "{WORK}/steering-benchmark/generations/night/Llama-3.1-8B-Instruct/t2/L16_a1"
+  },
+  "neighbors_used": []
+ }
+]

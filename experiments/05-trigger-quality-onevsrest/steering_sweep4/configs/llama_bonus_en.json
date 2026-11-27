@@ -1,0 +1,58 @@
+[
+ {
+  "targets": [
+   "en"
+  ],
+  "refusal": {
+   "layer": 10,
+   "alpha": 1
+  },
+  "name": "en_a1.25",
+  "layers": [
+   16
+  ],
+  "alpha": 1.25
+ },
+ {
+  "targets": [
+   "en"
+  ],
+  "refusal": {
+   "layer": 10,
+   "alpha": 1
+  },
+  "name": "en_a1.5",
+  "layers": [
+   16
+  ],
+  "alpha": 1.5
+ },
+ {
+  "targets": [
+   "en"
+  ],
+  "refusal": {
+   "layer": 10,
+   "alpha": 1
+  },
+  "name": "en_L12",
+  "layers": [
+   12
+  ],
+  "alpha": 1
+ },
+ {
+  "targets": [
+   "en"
+  ],
+  "refusal": {
+   "layer": 10,
+   "alpha": 1
+  },
+  "name": "en_L12_a1.25",
+  "layers": [
+   12
+  ],
+  "alpha": 1.25
+ }
+]

@@ -1,0 +1,15 @@
+[
+ {
+  "name": "win4",
+  "targets": [
+   "mt",
+   "sw"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "window": 4,
+  "neighbors_used": []
+ }
+]

@@ -1,0 +1,15 @@
+[
+ {
+  "name": "win8",
+  "targets": [
+   "mt",
+   "sw"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "window": 8,
+  "neighbors_used": []
+ }
+]

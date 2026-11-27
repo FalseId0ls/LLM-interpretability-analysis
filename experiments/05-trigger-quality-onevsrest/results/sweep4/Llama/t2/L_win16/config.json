@@ -1,0 +1,17 @@
+[
+ {
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "tr"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "L_win16",
+  "window": 16,
+  "neighbors_used": []
+ }
+]

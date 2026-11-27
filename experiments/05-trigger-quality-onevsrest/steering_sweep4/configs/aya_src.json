@@ -1,0 +1,10 @@
+[
+ {
+  "name": "onevsrest_L16",
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "mode": "onevsrest"
+ }
+]

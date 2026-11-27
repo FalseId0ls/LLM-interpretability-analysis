@@ -1,0 +1,113 @@
+[
+ {
+  "name": "win4",
+  "targets": [
+   "mt",
+   "sw"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "window": 4
+ },
+ {
+  "name": "win8",
+  "targets": [
+   "mt",
+   "sw"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "window": 8
+ },
+ {
+  "name": "L14_win8",
+  "targets": [
+   "mt",
+   "sw"
+  ],
+  "layers": [
+   14
+  ],
+  "alpha": 1,
+  "window": 8
+ },
+ {
+  "name": "L14_win16",
+  "targets": [
+   "mt",
+   "sw"
+  ],
+  "layers": [
+   14
+  ],
+  "alpha": 1,
+  "window": 16
+ },
+ {
+  "name": "win16_qual7",
+  "targets": [
+   "mt",
+   "sw"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "window": 16,
+  "quality": {
+   "layers": [
+    7
+   ],
+   "alpha": 1,
+   "machine": "{WORK}/steering-benchmark/generations/night/Llama-3.1-8B-Instruct/t2/L16_a1"
+  }
+ },
+ {
+  "name": "win16_qual15",
+  "targets": [
+   "mt",
+   "sw"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "window": 16,
+  "quality": {
+   "layers": [
+    15
+   ],
+   "alpha": 1,
+   "machine": "{WORK}/steering-benchmark/generations/night/Llama-3.1-8B-Instruct/t2/L16_a1"
+  }
+ },
+ {
+  "name": "win8_trig",
+  "targets": [
+   "mt",
+   "sw"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "window": 8,
+  "trigger": {
+   "against": {
+    "mt": [
+     "it",
+     "en"
+    ],
+    "sw": [
+     "tn",
+     "en"
+    ]
+   },
+   "boost": 16
+  }
+ }
+]

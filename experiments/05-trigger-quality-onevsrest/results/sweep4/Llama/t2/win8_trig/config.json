@@ -1,0 +1,28 @@
+[
+ {
+  "name": "win8_trig",
+  "targets": [
+   "mt",
+   "sw"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "window": 8,
+  "trigger": {
+   "against": {
+    "mt": [
+     "it",
+     "en"
+    ],
+    "sw": [
+     "tn",
+     "en"
+    ]
+   },
+   "boost": 16
+  },
+  "neighbors_used": []
+ }
+]

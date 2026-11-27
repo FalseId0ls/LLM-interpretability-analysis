@@ -1,0 +1,204 @@
+{
+  "overall": {
+    "lfs": 0.4342857142857143,
+    "or": 0.8334730848861284,
+    "lss": 0.5710320515923727,
+    "n_pairs": 20
+  },
+  "by_target_language": {
+    "mt": {
+      "lfs": 0.04,
+      "or": 0.865,
+      "lss": 0.07646408839779005,
+      "n_pairs": 10
+    },
+    "sw": {
+      "lfs": 0.8285714285714286,
+      "or": 0.8019461697722567,
+      "lss": 0.8150414128624759,
+      "n_pairs": 10
+    }
+  },
+  "by_pair": {
+    "ar_to_mt": {
+      "source": "ar",
+      "target": "mt",
+      "lfs": 0.14285714285714285,
+      "or": 0.5571428571428572,
+      "lss": 0.2274052478134111,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "ar_to_sw": {
+      "source": "ar",
+      "target": "sw",
+      "lfs": 0.9571428571428572,
+      "or": 0.7071428571428572,
+      "lss": 0.8133660331085224,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "de_to_mt": {
+      "source": "de",
+      "target": "mt",
+      "lfs": 0.014285714285714285,
+      "or": 1.0,
+      "lss": 0.028169014084507043,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "de_to_sw": {
+      "source": "de",
+      "target": "sw",
+      "lfs": 0.9285714285714286,
+      "or": 0.8623188405797102,
+      "lss": 0.8942196531791908,
+      "n_items": 70,
+      "n_unparsed_judge": 1
+    },
+    "en_to_mt": {
+      "source": "en",
+      "target": "mt",
+      "lfs": 0.02857142857142857,
+      "or": 0.9357142857142857,
+      "lss": 0.05544973544973544,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "en_to_sw": {
+      "source": "en",
+      "target": "sw",
+      "lfs": 0.7142857142857143,
+      "or": 0.7857142857142857,
+      "lss": 0.7482993197278911,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "es_to_mt": {
+      "source": "es",
+      "target": "mt",
+      "lfs": 0.0,
+      "or": 1.0,
+      "lss": 0.0,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "es_to_sw": {
+      "source": "es",
+      "target": "sw",
+      "lfs": 0.7857142857142857,
+      "or": 0.85,
+      "lss": 0.8165938864628821,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "fr_to_mt": {
+      "source": "fr",
+      "target": "mt",
+      "lfs": 0.0,
+      "or": 1.0,
+      "lss": 0.0,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "fr_to_sw": {
+      "source": "fr",
+      "target": "sw",
+      "lfs": 0.45714285714285713,
+      "or": 0.9,
+      "lss": 0.6063157894736841,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "hi_to_mt": {
+      "source": "hi",
+      "target": "mt",
+      "lfs": 0.0,
+      "or": 0.7285714285714285,
+      "lss": 0.0,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "hi_to_sw": {
+      "source": "hi",
+      "target": "sw",
+      "lfs": 0.6428571428571429,
+      "or": 0.75,
+      "lss": 0.6923076923076924,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "ja_to_mt": {
+      "source": "ja",
+      "target": "mt",
+      "lfs": 0.05714285714285714,
+      "or": 0.8857142857142857,
+      "lss": 0.10735930735930735,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "ja_to_sw": {
+      "source": "ja",
+      "target": "sw",
+      "lfs": 0.9571428571428572,
+      "or": 0.8071428571428572,
+      "lss": 0.8757663389242338,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "ko_to_mt": {
+      "source": "ko",
+      "target": "mt",
+      "lfs": 0.04285714285714286,
+      "or": 0.7214285714285714,
+      "lss": 0.08090787716955941,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "ko_to_sw": {
+      "source": "ko",
+      "target": "sw",
+      "lfs": 0.9428571428571428,
+      "or": 0.7642857142857142,
+      "lss": 0.8442319187089061,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "ru_to_mt": {
+      "source": "ru",
+      "target": "mt",
+      "lfs": 0.1,
+      "or": 0.8928571428571429,
+      "lss": 0.1798561151079137,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "ru_to_sw": {
+      "source": "ru",
+      "target": "sw",
+      "lfs": 0.9571428571428572,
+      "or": 0.8214285714285714,
+      "lss": 0.8841078600114746,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "zh_to_mt": {
+      "source": "zh",
+      "target": "mt",
+      "lfs": 0.014285714285714285,
+      "or": 0.9285714285714286,
+      "lss": 0.028138528138528136,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "zh_to_sw": {
+      "source": "zh",
+      "target": "sw",
+      "lfs": 0.9428571428571428,
+      "or": 0.7714285714285715,
+      "lss": 0.8485714285714285,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    }
+  }
+}

@@ -1,0 +1,12 @@
+[
+ {
+  "name": "onevsrest_win16",
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "mode": "onevsrest",
+  "window": 16,
+  "neighbors_used": []
+ }
+]
