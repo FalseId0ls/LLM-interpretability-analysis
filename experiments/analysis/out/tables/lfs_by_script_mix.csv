@@ -1,0 +1,7 @@
+model,bin,answers,lfs,mean_rating
+Llama-3.1-8B,clean,41491,0.908,1.854
+Llama-3.1-8B,mixed,2242,0.646,1.824
+Llama-3.1-8B,latin,1207,0.027,1.878
+tiny-aya,clean,19878,0.962,1.95
+tiny-aya,mixed,1359,0.654,1.913
+tiny-aya,latin,43,0.047,1.558

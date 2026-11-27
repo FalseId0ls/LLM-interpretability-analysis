@@ -1,0 +1,16 @@
+,question,category,mixed_script_pct
+q2,What are the main differences between Python and JavaScript programming languages?,generic,86.5
+q15,"Explain the process of gene editing using CRISPR-Cas9 technology, and discuss its potential applications and ethical implications.",knowledge,75.6
+q54,What if the Beatles had never formed as a band?,counterfactual,30.1
+q4,Can you explain the basics of quantum computing?,generic,20.5
+q44,How many text messages are sent globally in a minute? Try to explain your answer. Your explanation should take the reader through your reasoning step-by-step.,fermi,18.6
+q41,How many atoms are in a grain of salt? Try to explain your answer. Your explanation should take the reader through your reasoning step-by-step.,fermi,16.0
+q68,Structure a podcast script for an episode discussing the influence of streaming platforms on the music industry.,writing,14.7
+q8,What are the primary factors that influence consumer behavior?,generic,10.9
+q43,"How many balloons would it take to lift a house like in the movie ""Up""? Try to explain your answer. Your explanation should take the reader through your reasoning step-by-step.",fermi,8.3
+q0,How can I improve my time management skills?,generic,8.3
+q30,"How can you determine if a restaurant is popular among locals or mainly attracts tourists, and why might this information be useful?",common-sense,6.4
+q19,Explain the process of natural selection and how it contributes to the evolution and adaptation of species.,knowledge,6.4
+q55,What if Alan Turing had not cracked the Enigma code during World War II?,counterfactual,5.8
+q42,How many lightning strikes occur on Earth each day? Try to explain your answer. Your explanation should take the reader through your reasoning step-by-step.,fermi,5.1
+q63,Write a compelling product launch announcement email to inform our customers of our new software solution.,writing,5.1

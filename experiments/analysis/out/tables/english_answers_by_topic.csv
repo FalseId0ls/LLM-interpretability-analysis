@@ -1,0 +1,8 @@
+cat,Llama-3.1-8B,tiny-aya
+common-sense,0.1,0.23
+counterfactual,0.0,0.39
+fermi,0.1,0.47
+generic,0.1,0.62
+knowledge,0.0,2.33
+roleplay,0.0,2.4
+writing,0.0,3.49

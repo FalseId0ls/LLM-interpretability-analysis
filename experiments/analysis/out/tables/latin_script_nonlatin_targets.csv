@@ -1,0 +1,13 @@
+model,track,method,answers,clean_pct,mixed_10_50_pct,latin_over_50_pct
+Llama-3.1-8B,t2,steering,2800,95.0,4.9,0.1
+Llama-3.1-8B,t2,prompt,2800,85.6,5.5,8.8
+tiny-aya,t2,steering,2800,93.3,6.5,0.2
+tiny-aya,t2,prompt,2800,93.4,5.6,0.9
+Llama-3.1-8B,t3,steering,2660,95.3,4.5,0.2
+Llama-3.1-8B,t3,prompt,2660,62.9,3.4,33.7
+tiny-aya,t3,steering,2660,94.0,5.9,0.2
+tiny-aya,t3,prompt,2660,93.8,4.2,2.1
+Llama-3.1-8B,bonus,steering,4200,99.2,0.6,0.2
+Llama-3.1-8B,bonus,prompt,4200,82.4,4.9,12.7
+tiny-aya,bonus,steering,4200,99.7,0.3,0.0
+tiny-aya,bonus,prompt,4200,94.6,5.0,0.4
