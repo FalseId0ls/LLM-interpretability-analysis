@@ -1,0 +1,13 @@
+[
+ {
+  "name": "fa_a1.25",
+  "targets": [
+   "fa"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1.25,
+  "neighbors_used": []
+ }
+]

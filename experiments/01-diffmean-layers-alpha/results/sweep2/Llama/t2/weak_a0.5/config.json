@@ -1,0 +1,14 @@
+[
+ {
+  "name": "weak_a0.5",
+  "targets": [
+   "mt",
+   "sw"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 0.5,
+  "neighbors_used": []
+ }
+]
