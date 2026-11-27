@@ -1,0 +1,28 @@
+[
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "ja": [
+    "zh"
+   ],
+   "ru": [
+    "bg",
+    "uk"
+   ]
+  },
+  "name": "mos_ru",
+  "out": "mos1024_B",
+  "targets": [
+   "ru"
+  ],
+  "chosen_from": "sweep2:con16",
+  "neighbors_used": [
+   "bg",
+   "uk"
+  ]
+ }
+]

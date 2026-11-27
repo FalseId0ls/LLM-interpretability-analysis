@@ -1,0 +1,28 @@
+[
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "mos_uk",
+  "out": "mos1024_D",
+  "targets": [
+   "uk"
+  ],
+  "chosen_from": "night:L16_a1",
+  "neighbors_used": []
+ },
+ {
+  "layers": [
+   18
+  ],
+  "alpha": 1,
+  "name": "mos_vi",
+  "out": "mos1024_D",
+  "targets": [
+   "vi"
+  ],
+  "chosen_from": "sweep2:L18_a1",
+  "neighbors_used": []
+ }
+]

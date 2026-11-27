@@ -1,0 +1,15 @@
+[
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "mos_de",
+  "out": "mos1024_C",
+  "targets": [
+   "de"
+  ],
+  "chosen_from": "night:L16_a1",
+  "neighbors_used": []
+ }
+]

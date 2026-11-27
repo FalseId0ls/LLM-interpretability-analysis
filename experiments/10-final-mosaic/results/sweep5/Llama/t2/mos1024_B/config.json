@@ -1,0 +1,77 @@
+[
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "window": 16,
+  "quality": {
+   "layers": [
+    7
+   ],
+   "alpha": 1,
+   "machine": "{WORK}/steering-benchmark/generations/night/Llama-3.1-8B-Instruct/t2/L16_a1"
+  },
+  "name": "mos_mt",
+  "out": "mos1024_B",
+  "targets": [
+   "mt"
+  ],
+  "chosen_from": "sweep4:win16_qual7",
+  "neighbors_used": []
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "no": [
+    "da"
+   ],
+   "cs": [
+    "sk"
+   ],
+   "fa": [
+    "prs"
+   ]
+  },
+  "name": "mos_no",
+  "out": "mos1024_B",
+  "targets": [
+   "no"
+  ],
+  "chosen_from": "sweep2:con16",
+  "neighbors_used": [
+   "da"
+  ]
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "window": 8,
+  "trigger": {
+   "against": {
+    "mt": [
+     "it",
+     "en"
+    ],
+    "sw": [
+     "tn",
+     "en"
+    ]
+   },
+   "boost": 16
+  },
+  "name": "mos_sw",
+  "out": "mos1024_B",
+  "targets": [
+   "sw"
+  ],
+  "chosen_from": "sweep4:win8_trig",
+  "neighbors_used": []
+ }
+]

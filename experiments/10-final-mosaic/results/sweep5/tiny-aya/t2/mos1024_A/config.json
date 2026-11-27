@@ -1,0 +1,188 @@
+[
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "neighbors": {
+   "sw": [
+    "en",
+    "sn"
+   ],
+   "mt": [
+    "en",
+    "it"
+   ],
+   "no": [
+    "da",
+    "en"
+   ],
+   "tr": [
+    "en"
+   ],
+   "cs": [
+    "sk",
+    "en"
+   ],
+   "fa": [
+    "prs"
+   ],
+   "vi": [
+    "en"
+   ]
+  },
+  "beta": 1.0,
+  "name": "mos_cs",
+  "out": "mos1024_A",
+  "targets": [
+   "cs"
+  ],
+  "chosen_from": "sweep3:con16_b1",
+  "neighbors_used": [
+   "sk",
+   "en"
+  ]
+ },
+ {
+  "layers": [
+   14
+  ],
+  "alpha": 1,
+  "name": "mos_el",
+  "out": "mos1024_A",
+  "targets": [
+   "el"
+  ],
+  "chosen_from": "sweep2:L14_a1",
+  "neighbors_used": []
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "sw": [
+    "en",
+    "sn"
+   ],
+   "mt": [
+    "en",
+    "it"
+   ],
+   "no": [
+    "da",
+    "en"
+   ],
+   "tr": [
+    "en"
+   ],
+   "cs": [
+    "sk",
+    "en"
+   ],
+   "fa": [
+    "prs"
+   ]
+  },
+  "name": "mos_fa",
+  "out": "mos1024_A",
+  "targets": [
+   "fa"
+  ],
+  "chosen_from": "sweep2:con16",
+  "neighbors_used": [
+   "prs"
+  ]
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "neighbors": {
+   "sw": [
+    "en",
+    "sn"
+   ],
+   "mt": [
+    "en",
+    "it"
+   ],
+   "no": [
+    "da",
+    "en"
+   ],
+   "tr": [
+    "en"
+   ],
+   "cs": [
+    "sk",
+    "en"
+   ],
+   "fa": [
+    "prs"
+   ],
+   "vi": [
+    "en"
+   ]
+  },
+  "beta": 0.5,
+  "window": 32,
+  "name": "mos_mt",
+  "out": "mos1024_A",
+  "targets": [
+   "mt"
+  ],
+  "chosen_from": "sweep3:con16_win32",
+  "neighbors_used": [
+   "en",
+   "it"
+  ]
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "neighbors": {
+   "sw": [
+    "en",
+    "sn"
+   ],
+   "mt": [
+    "en",
+    "it"
+   ],
+   "no": [
+    "da",
+    "en"
+   ],
+   "tr": [
+    "en"
+   ],
+   "cs": [
+    "sk",
+    "en"
+   ],
+   "fa": [
+    "prs"
+   ],
+   "vi": [
+    "en"
+   ]
+  },
+  "beta": 1.0,
+  "name": "mos_no",
+  "out": "mos1024_A",
+  "targets": [
+   "no"
+  ],
+  "chosen_from": "sweep3:con16_b1",
+  "neighbors_used": [
+   "da",
+   "en"
+  ]
+ }
+]

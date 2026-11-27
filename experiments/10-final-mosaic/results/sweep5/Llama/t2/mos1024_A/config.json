@@ -1,0 +1,74 @@
+[
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "no": [
+    "da"
+   ],
+   "cs": [
+    "sk"
+   ],
+   "fa": [
+    "prs"
+   ]
+  },
+  "name": "mos_cs",
+  "out": "mos1024_A",
+  "targets": [
+   "cs"
+  ],
+  "chosen_from": "sweep2:con16",
+  "neighbors_used": [
+   "sk"
+  ]
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "window": 16,
+  "name": "mos_el",
+  "out": "mos1024_A",
+  "targets": [
+   "el"
+  ],
+  "chosen_from": "sweep3:win16",
+  "neighbors_used": []
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "fa": [
+    "prs"
+   ]
+  },
+  "vocab": {
+   "against": {
+    "fa": [
+     "prs"
+    ]
+   },
+   "delta": 1,
+   "top": 300
+  },
+  "name": "mos_fa",
+  "out": "mos1024_A",
+  "targets": [
+   "fa"
+  ],
+  "chosen_from": "vocab:fa_voc1",
+  "vocab_layer": 31,
+  "neighbors_used": [
+   "prs"
+  ]
+ }
+]

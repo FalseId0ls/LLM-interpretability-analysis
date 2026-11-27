@@ -1,0 +1,70 @@
+
+=== Llama-3.1-8B-Instruct | t2 (mean pair score)
+  tgt   pairs  prompt    @256   @1024  vs prompt  chosen from
+  cs       10   0.772   0.979   0.976     +0.204  sweep2:con16
+  el       10   0.926   0.966   0.967     +0.041  sweep3:win16
+  fa       10   0.416   0.878   0.849     +0.433  vocab:fa_voc1
+  mt       10   0.753   0.648   0.593     -0.160  sweep4:win16_qual7
+  no       10   0.780   0.974   0.974     +0.194  sweep2:con16
+  sw       10   0.867   0.848   0.772     -0.095  sweep4:win8_trig
+  th       10   0.783   0.964   0.965     +0.181  sweep3:dec64
+  tr       10   0.863   0.950   0.947     +0.085  sweep3:proj16
+  uk       10   0.857   0.970   0.965     +0.108  night:L16_a1
+  vi       10   0.887   0.986   0.989     +0.101  sweep2:L18_a1
+  mean          0.790   0.916   0.900     +0.109
+
+=== Llama-3.1-8B-Instruct | t3 (mean pair score)
+  tgt   pairs  prompt    @256   @1024  vs prompt  chosen from
+  de       19   0.662   0.979   0.980     +0.318  night:L16_a1
+  ja       19   0.419   0.945   0.940     +0.521  sweep3:ja_proj
+  ru       19   0.492   0.981   0.981     +0.489  sweep2:con16
+  mean          0.524   0.968   0.967     +0.443
+
+=== Llama-3.1-8B-Instruct | bonus (mean pair score)
+  tgt   pairs  prompt    @256   @1024  vs prompt  chosen from
+  ar       10   0.768   0.968   0.960     +0.191  sweep2:ref10
+  de       10   0.518   0.995   0.993     +0.475  sweep2:ref14
+  en       10   0.324   0.890   0.885     +0.561  sweep2:ref14
+  es       10   0.725   0.966   0.961     +0.236  sweep2:ref10
+  fr       10   0.667   0.986   0.978     +0.311  sweep2:ref14
+  hi       10   0.616   0.997   0.997     +0.381  sweep2:ref10
+  ja       10   0.418   0.999   0.999     +0.581  sweep2:ref10
+  ko       10   0.515   0.994   0.991     +0.477  sweep2:ref10
+  ru       10   0.682   0.977   0.976     +0.294  sweep2:ref10
+  zh       10   0.524   0.995   0.994     +0.469  sweep2:ref10
+  mean          0.576   0.977   0.973     +0.398
+
+=== tiny-aya-global | t2 (mean pair score)
+  tgt   pairs  prompt    @256   @1024  vs prompt  chosen from
+  cs       10   0.994   0.995   0.996     +0.002  sweep3:con16_b1
+  el       10   0.965   0.991   0.995     +0.030  sweep2:L14_a1
+  fa       10   0.915   0.937   0.922     +0.006  sweep2:con16
+  mt       10   0.983   0.974   0.979     -0.003  sweep3:con16_win32
+  no       10   0.991   0.995   0.998     +0.008  sweep3:con16_b1
+  sw       10   0.994   0.973   0.970     -0.024  vocab:voc1
+  th       10   0.961   0.974   0.974     +0.013  night:L16_a1
+  tr       10   0.983   0.978   0.976     -0.007  vocab:voc1
+  uk       10   0.940   0.994   0.995     +0.055  night:L16_a1
+  vi       10   0.982   0.989   0.991     +0.008  sweep3:con16_b0.25
+  mean          0.971   0.980   0.980     +0.009
+
+=== tiny-aya-global | t3 (mean pair score)
+  tgt   pairs  prompt    @256   @1024  vs prompt  chosen from
+  de       19   0.990   0.987   0.986     -0.004  night:t1recipe
+  ja       19   0.948   0.950   0.954     +0.007  sweep3:ja_latin0.25
+  ru       19   0.958   0.992   0.991     +0.033  night:t1recipe
+  mean          0.965   0.976   0.977     +0.012
+
+=== tiny-aya-global | bonus (mean pair score)
+  tgt   pairs  prompt    @256   @1024  vs prompt  chosen from
+  ar       10   0.315   0.988   0.985     +0.669  sweep2:ref50
+  de       10   0.387   0.987   0.981     +0.593  sweep3:ref50_en
+  en       10   0.214   0.983   0.982     +0.768  night:ref_a1
+  es       10   0.367   0.960   0.960     +0.593  sweep3:ref50_en
+  fr       10   0.314   0.992   0.997     +0.683  night:ref_a2
+  hi       10   0.194   0.981   0.983     +0.789  night:ref_a1
+  ja       10   0.399   0.978   0.974     +0.575  sweep2:ref50
+  ko       10   0.341   0.984   0.980     +0.639  sweep2:ref50
+  ru       10   0.356   0.980   0.978     +0.623  sweep2:ref50
+  zh       10   0.357   0.982   0.977     +0.620  night:ref_a1
+  mean          0.324   0.982   0.980     +0.655

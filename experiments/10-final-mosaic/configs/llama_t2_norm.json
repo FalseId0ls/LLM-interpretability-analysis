@@ -1,0 +1,88 @@
+[
+ {
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "tr"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "renorm",
+  "renorm": true
+ },
+ {
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "tr"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "win16_renorm",
+  "window": 16,
+  "renorm": true
+ },
+ {
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "tr"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "rot10",
+  "rotate": 10
+ },
+ {
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "tr"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "rot20",
+  "rotate": 20
+ },
+ {
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "tr"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "rot30",
+  "rotate": 30
+ },
+ {
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "tr"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "win16_rot20",
+  "window": 16,
+  "rotate": 20
+ }
+]

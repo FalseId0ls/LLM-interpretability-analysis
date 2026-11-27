@@ -1,0 +1,33 @@
+[
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "decay": {
+   "steps": 64,
+   "floor": 0.3
+  },
+  "name": "mos_th",
+  "out": "mos1024_C",
+  "targets": [
+   "th"
+  ],
+  "chosen_from": "sweep3:dec64",
+  "neighbors_used": []
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "mode": "project",
+  "name": "mos_tr",
+  "out": "mos1024_C",
+  "targets": [
+   "tr"
+  ],
+  "chosen_from": "sweep3:proj16",
+  "neighbors_used": []
+ }
+]

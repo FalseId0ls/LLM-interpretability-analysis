@@ -1,0 +1,24 @@
+[
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "mode": "project",
+  "neighbors": {
+   "ja": [
+    "zh",
+    "en"
+   ]
+  },
+  "name": "mos_ja",
+  "out": "mos1024_A",
+  "targets": [
+   "ja"
+  ],
+  "chosen_from": "sweep3:ja_proj",
+  "neighbors_used": [
+   "en"
+  ]
+ }
+]

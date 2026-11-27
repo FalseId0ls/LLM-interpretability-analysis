@@ -1,0 +1,92 @@
+[
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "refusal": {
+   "layer": 10,
+   "alpha": 1
+  },
+  "name": "mos_hi",
+  "out": "mos1024_B",
+  "targets": [
+   "hi"
+  ],
+  "chosen_from": "sweep2:ref10",
+  "refusal_layer": 10,
+  "neighbors_used": []
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "refusal": {
+   "layer": 10,
+   "alpha": 1
+  },
+  "name": "mos_ja",
+  "out": "mos1024_B",
+  "targets": [
+   "ja"
+  ],
+  "chosen_from": "sweep2:ref10",
+  "refusal_layer": 10,
+  "neighbors_used": []
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "refusal": {
+   "layer": 10,
+   "alpha": 1
+  },
+  "name": "mos_ko",
+  "out": "mos1024_B",
+  "targets": [
+   "ko"
+  ],
+  "chosen_from": "sweep2:ref10",
+  "refusal_layer": 10,
+  "neighbors_used": []
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "refusal": {
+   "layer": 10,
+   "alpha": 1
+  },
+  "name": "mos_ru",
+  "out": "mos1024_B",
+  "targets": [
+   "ru"
+  ],
+  "chosen_from": "sweep2:ref10",
+  "refusal_layer": 10,
+  "neighbors_used": []
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "refusal": {
+   "layer": 10,
+   "alpha": 1
+  },
+  "name": "mos_zh",
+  "out": "mos1024_B",
+  "targets": [
+   "zh"
+  ],
+  "chosen_from": "sweep2:ref10",
+  "refusal_layer": 10,
+  "neighbors_used": []
+ }
+]

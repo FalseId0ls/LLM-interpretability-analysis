@@ -1,0 +1,80 @@
+[
+ {
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "tr"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "window": 16,
+  "name": "win16_repmid100",
+  "rep_off": {
+   "from": "{WORK}/steering-benchmark/generations/night/Llama-3.1-8B-Instruct/t2/L16_a1",
+   "targets": [
+    "mt",
+    "sw"
+   ],
+   "layers": [
+    8,
+    20
+   ],
+   "k": 100
+  }
+ },
+ {
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "tr"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "window": 16,
+  "name": "win16_repmid300",
+  "rep_off": {
+   "from": "{WORK}/steering-benchmark/generations/night/Llama-3.1-8B-Instruct/t2/L16_a1",
+   "targets": [
+    "mt",
+    "sw"
+   ],
+   "layers": [
+    8,
+    20
+   ],
+   "k": 300
+  }
+ },
+ {
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "tr"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "window": 16,
+  "name": "win16_replate100",
+  "rep_off": {
+   "from": "{WORK}/steering-benchmark/generations/night/Llama-3.1-8B-Instruct/t2/L16_a1",
+   "targets": [
+    "mt",
+    "sw"
+   ],
+   "layers": [
+    20,
+    32
+   ],
+   "k": 100
+  }
+ }
+]
