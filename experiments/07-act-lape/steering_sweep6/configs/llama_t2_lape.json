@@ -1,0 +1,73 @@
+[
+ {
+  "name": "lape_add",
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "tr"
+  ],
+  "layers": [],
+  "lape": {
+   "mode": "add"
+  }
+ },
+ {
+  "name": "lape_arith",
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "tr"
+  ],
+  "layers": [],
+  "lape": {
+   "mode": "arith"
+  }
+ },
+ {
+  "name": "lape_arith_top5",
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "tr"
+  ],
+  "layers": [],
+  "lape": {
+   "mode": "arith",
+   "top": 0.05
+  }
+ },
+ {
+  "name": "lape_arith_s0.5",
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "tr"
+  ],
+  "layers": [],
+  "lape": {
+   "mode": "arith",
+   "scale": 0.5
+  }
+ },
+ {
+  "name": "win16_lape_arith",
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "tr"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "window": 16,
+  "lape": {
+   "mode": "arith"
+  }
+ }
+]

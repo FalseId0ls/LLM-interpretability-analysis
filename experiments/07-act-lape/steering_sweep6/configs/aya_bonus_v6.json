@@ -1,0 +1,48 @@
+[
+ {
+  "name": "same_ref50_a1.25",
+  "pairs": [
+   "ar_to_ar",
+   "de_to_de",
+   "en_to_en",
+   "es_to_es",
+   "fr_to_fr",
+   "ja_to_ja",
+   "zh_to_zh",
+   "ru_to_ru",
+   "hi_to_hi",
+   "ko_to_ko"
+  ],
+  "layers": [
+   20
+  ],
+  "alpha": 1,
+  "refusal": {
+   "frac": 0.5,
+   "alpha": 1.25
+  }
+ },
+ {
+  "name": "same_ref50_a1.5",
+  "pairs": [
+   "ar_to_ar",
+   "de_to_de",
+   "en_to_en",
+   "es_to_es",
+   "fr_to_fr",
+   "ja_to_ja",
+   "zh_to_zh",
+   "ru_to_ru",
+   "hi_to_hi",
+   "ko_to_ko"
+  ],
+  "layers": [
+   20
+  ],
+  "alpha": 1,
+  "refusal": {
+   "frac": 0.5,
+   "alpha": 1.5
+  }
+ }
+]

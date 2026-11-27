@@ -1,0 +1,78 @@
+[
+ {
+  "name": "same_ref10_a1.25",
+  "pairs": [
+   "ar_to_ar",
+   "de_to_de",
+   "en_to_en",
+   "es_to_es",
+   "fr_to_fr",
+   "ja_to_ja",
+   "zh_to_zh",
+   "ru_to_ru",
+   "hi_to_hi",
+   "ko_to_ko"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "refusal": {
+   "layer": 10,
+   "alpha": 1.25
+  }
+ },
+ {
+  "name": "same_ref14_a1.25",
+  "pairs": [
+   "ar_to_ar",
+   "de_to_de",
+   "en_to_en",
+   "es_to_es",
+   "fr_to_fr",
+   "ja_to_ja",
+   "zh_to_zh",
+   "ru_to_ru",
+   "hi_to_hi",
+   "ko_to_ko"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "refusal": {
+   "layer": 14,
+   "alpha": 1.25
+  }
+ },
+ {
+  "name": "en_proj_ref14",
+  "targets": [
+   "en"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "mode": "project",
+  "refusal": {
+   "layer": 14,
+   "alpha": 1
+  }
+ },
+ {
+  "name": "en_proj1.5_ref14",
+  "targets": [
+   "en"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1.5,
+  "mode": "project",
+  "refusal": {
+   "layer": 14,
+   "alpha": 1
+  }
+ }
+]

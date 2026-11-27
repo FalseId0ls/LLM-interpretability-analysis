@@ -1,0 +1,68 @@
+[
+ {
+  "name": "act16_l1",
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "tr"
+  ],
+  "layers": [],
+  "act": {
+   "layers": [
+    16
+   ],
+   "lam": 1.0
+  }
+ },
+ {
+  "name": "act16_l0.5",
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "tr"
+  ],
+  "layers": [],
+  "act": {
+   "layers": [
+    16
+   ],
+   "lam": 0.5
+  }
+ },
+ {
+  "name": "act16_l1_win16",
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "tr"
+  ],
+  "layers": [],
+  "window": 16,
+  "act": {
+   "layers": [
+    16
+   ],
+   "lam": 1.0
+  }
+ },
+ {
+  "name": "act12_16_l0.5",
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "tr"
+  ],
+  "layers": [],
+  "act": {
+   "layers": [
+    12,
+    16
+   ],
+   "lam": 0.5
+  }
+ }
+]

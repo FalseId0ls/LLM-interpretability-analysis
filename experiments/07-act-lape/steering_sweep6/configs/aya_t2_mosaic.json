@@ -1,0 +1,322 @@
+[
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "neighbors": {
+   "sw": [
+    "en",
+    "sn"
+   ],
+   "mt": [
+    "en",
+    "it"
+   ],
+   "no": [
+    "da",
+    "en"
+   ],
+   "tr": [
+    "en"
+   ],
+   "cs": [
+    "sk",
+    "en"
+   ],
+   "fa": [
+    "prs"
+   ],
+   "vi": [
+    "en"
+   ]
+  },
+  "beta": 1.0,
+  "name": "mos_cs",
+  "out": "mos1024_A",
+  "targets": [
+   "cs"
+  ],
+  "chosen_from": "sweep3:con16_b1"
+ },
+ {
+  "layers": [
+   14
+  ],
+  "alpha": 1,
+  "name": "mos_el",
+  "out": "mos1024_A",
+  "targets": [
+   "el"
+  ],
+  "chosen_from": "sweep2:L14_a1"
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "sw": [
+    "en",
+    "sn"
+   ],
+   "mt": [
+    "en",
+    "it"
+   ],
+   "no": [
+    "da",
+    "en"
+   ],
+   "tr": [
+    "en"
+   ],
+   "cs": [
+    "sk",
+    "en"
+   ],
+   "fa": [
+    "prs"
+   ]
+  },
+  "name": "mos_fa",
+  "out": "mos1024_A",
+  "targets": [
+   "fa"
+  ],
+  "chosen_from": "sweep2:con16"
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "neighbors": {
+   "sw": [
+    "en",
+    "sn"
+   ],
+   "mt": [
+    "en",
+    "it"
+   ],
+   "no": [
+    "da",
+    "en"
+   ],
+   "tr": [
+    "en"
+   ],
+   "cs": [
+    "sk",
+    "en"
+   ],
+   "fa": [
+    "prs"
+   ],
+   "vi": [
+    "en"
+   ]
+  },
+  "beta": 0.5,
+  "window": 32,
+  "name": "mos_mt",
+  "out": "mos1024_A",
+  "targets": [
+   "mt"
+  ],
+  "chosen_from": "sweep3:con16_win32"
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "neighbors": {
+   "sw": [
+    "en",
+    "sn"
+   ],
+   "mt": [
+    "en",
+    "it"
+   ],
+   "no": [
+    "da",
+    "en"
+   ],
+   "tr": [
+    "en"
+   ],
+   "cs": [
+    "sk",
+    "en"
+   ],
+   "fa": [
+    "prs"
+   ],
+   "vi": [
+    "en"
+   ]
+  },
+  "beta": 1.0,
+  "name": "mos_no",
+  "out": "mos1024_A",
+  "targets": [
+   "no"
+  ],
+  "chosen_from": "sweep3:con16_b1"
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "sw": [
+    "en",
+    "sn"
+   ],
+   "mt": [
+    "en",
+    "it"
+   ],
+   "tr": [
+    "en"
+   ]
+  },
+  "vocab": {
+   "against": {
+    "sw": [
+     "en",
+     "sn"
+    ],
+    "mt": [
+     "en",
+     "it"
+    ],
+    "tr": [
+     "en"
+    ]
+   },
+   "delta": 1,
+   "top": 300
+  },
+  "name": "mos_sw",
+  "out": "mos1024_B",
+  "targets": [
+   "sw"
+  ],
+  "chosen_from": "vocab:voc1"
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "mos_th",
+  "out": "mos1024_B",
+  "targets": [
+   "th"
+  ],
+  "chosen_from": "night:L16_a1"
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "sw": [
+    "en",
+    "sn"
+   ],
+   "mt": [
+    "en",
+    "it"
+   ],
+   "tr": [
+    "en"
+   ]
+  },
+  "vocab": {
+   "against": {
+    "sw": [
+     "en",
+     "sn"
+    ],
+    "mt": [
+     "en",
+     "it"
+    ],
+    "tr": [
+     "en"
+    ]
+   },
+   "delta": 1,
+   "top": 300
+  },
+  "name": "mos_tr",
+  "out": "mos1024_B",
+  "targets": [
+   "tr"
+  ],
+  "chosen_from": "vocab:voc1"
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "mos_uk",
+  "out": "mos1024_B",
+  "targets": [
+   "uk"
+  ],
+  "chosen_from": "night:L16_a1"
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "neighbors": {
+   "sw": [
+    "en",
+    "sn"
+   ],
+   "mt": [
+    "en",
+    "it"
+   ],
+   "no": [
+    "da",
+    "en"
+   ],
+   "tr": [
+    "en"
+   ],
+   "cs": [
+    "sk",
+    "en"
+   ],
+   "fa": [
+    "prs"
+   ],
+   "vi": [
+    "en"
+   ]
+  },
+  "beta": 0.25,
+  "name": "mos_vi",
+  "out": "mos1024_B",
+  "targets": [
+   "vi"
+  ],
+  "chosen_from": "sweep3:con16_b0.25"
+ }
+]

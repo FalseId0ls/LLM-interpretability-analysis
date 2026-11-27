@@ -1,0 +1,44 @@
+[
+ {
+  "name": "lape_arith",
+  "targets": [
+   "sw",
+   "tr",
+   "mt"
+  ],
+  "layers": [],
+  "lape": {
+   "mode": "arith"
+  }
+ },
+ {
+  "name": "con16_lape_arith_s0.5",
+  "targets": [
+   "sw",
+   "tr",
+   "mt"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "sw": [
+    "en",
+    "sn"
+   ],
+   "mt": [
+    "en",
+    "it"
+   ],
+   "tr": [
+    "en"
+   ]
+  },
+  "lape": {
+   "mode": "arith",
+   "scale": 0.5
+  }
+ }
+]

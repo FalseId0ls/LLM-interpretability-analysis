@@ -1,0 +1,34 @@
+[
+ {
+  "name": "act16_l1",
+  "targets": [
+   "sw",
+   "tr",
+   "mt",
+   "fa"
+  ],
+  "layers": [],
+  "act": {
+   "layers": [
+    16
+   ],
+   "lam": 1.0
+  }
+ },
+ {
+  "name": "act16_l0.5",
+  "targets": [
+   "sw",
+   "tr",
+   "mt",
+   "fa"
+  ],
+  "layers": [],
+  "act": {
+   "layers": [
+    16
+   ],
+   "lam": 0.5
+  }
+ }
+]
