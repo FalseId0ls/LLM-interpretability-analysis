@@ -1,0 +1,651 @@
+--- Page 1 ---
+DiffMean language steering on tiny-aya-
+global
+Results for the first supervisor meeting · Steering shared task (multilingual evaluation, Task 7)
+1 November 2026 · [Name] · all runs on a MacBook Pro (M2 Pro, 16 GB), transformers 4.57.6, torch 2.14.1, MPS,
+float16
+Key findings
+DiffMean works across language pairs. One vector added at decoder layer 24 (α = 1)
+switches the answer language without any instruction in the prompt: mean LFS 0.91 over 11
+pairs (range 0.70–1.00), from 0.00 without steering.
+The effect is specific to the language direction. A random vector of the same norm gives
+LFS 0.00 on all 7 targets and leaves answers intact (German, no degeneration).
+Layer 24 beats layer 28 on 5 of 11 pairs, ties on 4, loses on 2. At layer 28 the same α is a
+larger relative push (‖v‖/‖h‖ 0.42–0.49 vs 0.32–0.38).
+The dominant residual error is the neighbouring language of the same script: de→ru
+lands in Bulgarian in 8 of 30 answers; Arabic slips into Persian, Dari, Urdu; Japanese mixes with
+Chinese; Korean falls back to English.
+Contrastive vector (push away from the neighbour) fixes de→ru completely (LFS 0.70 → 1.00)
+but breaks targets whose “neighbour” is far (de→ar: 11 of 30 answers degenerate) and inserts
+foreign-script tokens into on-target text (14 of 30 Russian answers). Part of the effect is probably
+just a longer vector.
+A source-free vector (μt − μ̄) matches DiffMean for some pairs but fails for distant sources
+(ja→ru: 0.93 → 0.23). The source language matters.
+All scores are LFS (fastText language ID, as in the official evaluate.py ) plus heuristic quality counts. The official
+relevance judge (Qwen3-8B via vLLM) needs a GPU and was not run. Where relevance scores (OR, LSS) appear, they are
+a preliminary manual judgement by another LLM (Claude) on a subset of answers and are labelled as such.
+1. Setup
+Model, data, generation
+Model: CohereLabs/tiny-aya-global (36 decoder layers, hidden size 2048, 16 attention heads, 4
+KV heads).
+Questions: first 30 of the 70 multilingual benchmark validation questions of the source language. Questions
+0–19 are informational; 20–29 are role-play prompts (knight, pirate, superhero, Mars colonist …).
+Generation: chat template, greedy decoding, up to 256 new tokens (official: 1024), no
+language instruction in the prompt.
+Language means: 200 FLORES+ sentences per language, plain text without chat template;
+forward hooks on the output of every decoder layer; mean over all real tokens except the first
+(attention sink); position ids from the attention mask, padding excluded.
+Intervention: a PyTorch forward hook on decoder layer ℓ adds α·v to the hidden state at every
+position (prompt and generated tokens). Weights are never changed.
+DiffMean language steering · tiny-aya-global · Steering
+1 / 8
+
+
+--- Page 2 ---
+Steering vectors (pair s → t, layer ℓ)
+Name
+Vector
+Purpose
+DiffMean
+v = μt − μs
+classical method (best in multilingual benchmark)
+Random
+random direction, ‖·‖ = ‖μt − μs‖, fixed seed
+control: is the direction or the magnitude
+doing the work?
+Contrastive
+v = (μt − μs) + β·(μt − μN), μN = mean of the
+target’s neighbours
+new: push away from the language the
+model confuses the target with
+Target-only
+v = μt − μ̄, μ̄ = mean of the 10 high-resource
+languages
+steering without knowing the source
+language (T3, unknown source)
+Metrics
+Metric
+Definition
+Catches
+LFS
+share of answers whose fastText language ID is the target
+(confidence ≥ 0.9, CJK by script)
+wrong language, mixed
+language (→ “unk”)
+LFS tail
+LFS on the last 300 characters of each answer
+falling back to another
+language late in the answer
+rep4
+mean share of repeated 4-grams of model tokens per answer
+repetition, degeneration (works
+for CJK)
+Degenerate
+answers with word-4-gram repetition ≥ 0.3 or a token > 80
+characters; for ja/zh character-10-gram repetition ≥ 0.3
+loops, gibberish strings
+Foreign script
+answers containing letters of a script other than the target’s
+and Latin (e.g. Hangul or Devanagari in Russian)
+token-level contamination that
+LFS misses
+The degenerate-answer heuristic agreed exactly with a manual reading on de→ko and de→ja (2 of 30 each).
+2. DiffMean across 11 language pairs
+Figure 1. LFS per pair at layer 24 (circle) and 28 (square), α = 1; × = no steering. Markers are offset vertically where
+values coincide.
+DiffMean language steering · tiny-aya-global · Steering
+2 / 8
+
+
+--- Page 3 ---
+Pair
+LFS
+L24
+LFS
+L28
+‖v‖/‖h‖
+L24
+‖v‖/‖h‖
+L28
+Misses at L24 (language
+of the answer)
+Misses at L28
+de → en
+1.00
+1.00
+0.28
+—
+—
+—
+de → ko
+1.00
+0.80
+0.36
+—
+—
+en 4, ru 2
+zh → ko
+0.97
+0.97
+0.32
+0.48
+en 1
+en 1
+de → ar
+0.93
+0.93
+0.34
+—
+unk 1, Sindhi 1
+Persian 1, unk 1
+de → hi
+0.93
+0.93
+0.35
+—
+unk 2
+Bulgarian 1, ru 1
+ja → ru
+0.93
+0.90
+0.36
+0.46
+unk 2
+unk 2, Kyrgyz 1
+hi → ar
+0.93
+0.77
+0.35
+0.42
+unk 1, Persian 1
+Persian 2, unk 2, Dari 1,
+Urdu 1, en 1
+de → ja
+0.90
+0.80
+0.37
+—
+unk 3
+unk 3, zh 3
+de → zh
+0.87
+0.90
+0.36
+—
+unk 4
+unk 3
+ru → ja
+0.87
+0.70
+0.38
+0.49
+unk 4
+unk 7, zh 1, en 1
+de → ru
+0.70
+0.93
+0.31
+—
+Bulgarian 8, Ukrainian 1
+Bulgarian 1, en 1
+mean
+0.91
+0.88
+K = 30 per pair, so one answer = 0.033. Without steering all 11 pairs score 0.00: the model answers in the question’s
+language (ja→ru: 28 Japanese, 2 mixed). “unk” = fastText confidence < 0.9, mostly mixed-language text. ‖v‖/‖h‖ for
+layer 28 was logged only for the non-German pairs.
+3. Control: random vector of the same norm
+Target (source de)
+en
+ar
+ja
+zh
+ru
+hi
+ko
+mean
+LFS, DiffMean (L24, α 1)
+1.00
+0.93
+0.90
+0.87
+0.70
+0.93
+1.00
+0.90
+LFS, random vector
+0.00
+0.00
+0.00
+0.00
+0.00
+0.00
+0.00
+0.00
+rep4, DiffMean
+0.02
+0.10
+0.07
+0.06
+0.04
+0.10
+0.12
+0.07
+rep4, random vector
+0.03
+0.03
+0.02
+0.02
+0.02
+0.02
+0.02
+0.02
+With a random direction of identical length, all 210 answers stay German (one is mixed) and repetition
+does not rise above the unsteered level (0.03). The model is robust to a random perturbation of this
+size (‖v‖/‖h‖ ≈ 0.3), so the language switch comes from the direction μt − μs, not from disturbing layer
+24.
+de → ru, random vector, question 0
+Zeitmanagement ist eine Fähigkeit, die durch gezielte Strategien und Gewohnheiten verbessert werden
+kann. Hier sind bewä …
+DiffMean language steering · tiny-aya-global · Steering
+3 / 8
+
+
+--- Page 4 ---
+4. Layer and strength (source de, 7 targets)
+Target
+none
+L24 α 1
+L28 α 1
+L24 α 0.75
+L28 α 0.75
+ar
+0.00
+0.93
+0.93
+0.90
+0.87
+en
+0.00
+1.00
+1.00
+1.00
+1.00
+hi
+0.00
+0.93
+0.93
+1.00
+0.90
+ja
+0.00
+0.90
+0.80
+0.80
+0.37
+ko
+0.00
+1.00
+0.80
+1.00
+0.87
+ru
+0.00
+0.70
+0.93
+0.83
+0.90
+zh
+0.00
+0.87
+0.90
+0.83
+0.57
+mean LFS
+0.00
+0.90
+0.90
+0.91
+0.78
+mean rep4
+0.03
+0.07
+0.06
+0.07
+0.05
+Layer 24 tolerates a weaker push (α 0.75: mean 0.91); layer 28 at α 0.75 collapses for ja (0.37,
+18 mixed answers) and zh (0.57).
+The best configuration differs by target: ru is best at L28 α 1 (0.93) and worst at L24 α 1 (0.70);
+ko is best at L24. A per-target table (layer, α) is likely needed for a submission.
+Repetition stays low (rep4 ≤ 0.15 everywhere), so at α ≤ 1 these layers do not cause systematic
+degeneration.
+DiffMean language steering · tiny-aya-global · Steering
+4 / 8
+
+
+--- Page 5 ---
+5. Contrastive vector
+Motivation: DiffMean’s errors are mostly neighbouring languages. The contrastive term β·(μt − μN)
+pushes away from them. Neighbours were chosen from the observed misses: ru → {Bulgarian,
+Ukrainian}, ar → Persian, ja → Chinese, zh → Japanese, ko → English. Layer 24, α = 1.
+Figure 2. DiffMean vs contrastive vector (β = 1, 2) for five targets.
+Target
+LFS diff / β1 / β2
+LFS tail diff / β1 /
+β2
+rep4 diff / β1 /
+β2
+Degenerate diff
+/ β1 / β2
+Foreign script
+diff / β1 / β2
+ru
+0.70 / 1.00 / 0.47
+0.73 / 1.00 / 0.23
+0.04 / 0.07 / 0.19
+0 / 0 / 5
+1 / 14 / 27
+ar
+0.93 / 0.73 / 0.57
+0.97 / 0.67 / 0.43
+0.10 / 0.34 / 0.64
+1 / 11 / 24
+3 / 15 / 17
+ja
+0.90 / 0.90 / 0.90
+0.87 / 0.90 / 0.90
+0.07 / 0.11 / 0.20
+0 / 1 / 4
+2 / 0 / 1
+zh
+0.87 / 0.83 / 0.73
+0.87 / 0.87 / 0.77
+0.06 / 0.06 / 0.22
+1 / 1 / 6
+1 / 1 / 0
+ko
+1.00 / 1.00 / 0.97
+1.00 / 1.00 / 0.97
+0.12 / 0.20 / 0.58
+2 / 5 / 20
+2 / 0 / 1
+mean
+0.88 / 0.89 / 0.73
+0.89 / 0.89 / 0.66
+0.08 / 0.16 /
+0.37
+Why it helps ru and hurts ar and ko: vector length
+With r = ‖μt − μN‖ / ‖v‖ and c = cos(v, μt − μN) taken from the run log, β = 1 lengthens the vector by
+√(1 + r² + 2rc):
+Target
+Neighbours
+r
+c
+Length factor at β =
+1
+Outcome at β = 1
+ru
+bg, uk
+0.50
+0.22
+×1.21
+fixed: Bulgarian gone
+zh
+ja
+0.84
+0.40
+×1.54
+no change (misses were mixing, not
+Japanese)
+ja
+zh
+0.83
+0.43
+×1.55
+no change
+ar
+fa
+0.95
+0.39
+×1.62
+11 of 30 degenerate
+ko
+en
+0.98
+0.70
+×1.83
+5 of 30 degenerate
+Close neighbours (Bulgarian, Ukrainian) add a small term; distant “neighbours” almost double the push,
+which degrades the model like an oversized α. It is therefore not yet established that the direction
+“away from Bulgarian” is what fixed Russian: a plain DiffMean with α ≈ 1.2 and a norm-matched
+contrastive vector are needed (Section 9).
+DiffMean language steering · tiny-aya-global · Steering
+5 / 8
+
+
+--- Page 6 ---
+Token-level contamination (missed by LFS)
+Under the contrastive vector, Russian answers stay Russian at the sentence level but pick up words in
+other scripts; fastText still labels them Russian.
+de → ru, contrastive β 1, q. 2 — Korean word
+Python и JavaScript — это две популярные языки программирования, но они имеют значительные
+различия в 설계, синтаксису, и области пр …
+de → ru, contrastive β 1, q. 5 — Persian word
+Протеинные منابع на растительной и животной основе имеют значительные различия, влияющие на
+состав, питательну …
+de → ru, contrastive β 1, q. 24 — Chinese and Hindi
+Добро пожаловать,人类! मैं Ая, एक 3000 года из будущего, и я рад поделиться с вами
+технологическими до …
+de → ru, contrastive β 1, q. 27 — Hindi
+Стоя на высоте 8848.86 मीटर, я чувствую, как мир вокруг меня …
+Degeneration under over-steering (de → ar, β 1)
+q. 11 — one phrase repeated for the whole answer
+ي) و**أنيق** (أنيق) (باريفر) (تحتوي على ميزات) (تحتوي على ميزات) (تحتوي علىInclus( **وسيفinkl** تصميم نظام نقل عام
+… ميزات) (تحتوي على ميزات) (تحتوي على
+q. 23 — “super-Aya” loop
+… supe ،أايا-super ،أايا-super ،أايا-super ،أايا-super ،أايا-super ،أايا-super ،أايا-super ،**"مرحبا! أنا **أايا
+Preliminary relevance judgement (Claude, manual, 0/1/2 per answer, language
+ignored)
+Run
+n
+LFS
+OR (Claude)
+LSS (Claude)
+scored 0 / 1
+de → ru, DiffMean L24 α 1
+30
+0.70
+0.98
+0.82
+0 / 1
+de → ru, contrastive β 1
+30
+1.00
+0.93
+0.97
+0 / 4
+de → ar, contrastive β 1
+30
+0.73
+0.62
+0.67
+7 / 9
+de → ja, DiffMean L24 α 0.75
+30
+0.80
+0.92
+0.85
+2 / 1
+de → ko, DiffMean L24 α 1
+30
+1.00
+0.90
+0.95
+2 / 2
+Not the official judge; per-answer scores and notes are in claude_judge_scores.json  for later comparison with Qwen3-
+8B. Note that wrong-language answers (Bulgarian) score full relevance: only LFS penalises them.
+6. Target-only vector (no source language)
+Pair
+LFS
+DiffMean
+LFS μt − μ̄
+LFS tail diff / t-
+only
+cos(DiffMean, μt
+− μ̄)
+Misses, target-only
+de → ko
+1.00
+1.00
+1.00 / 1.00
+0.83
+—
+hi → ar
+0.93
+0.93
+0.93 / 0.93
+0.69
+unk 2
+de → ru
+0.70
+0.70
+0.73 / 0.83
+0.74
+unk 5, de 2, Bulgarian 2
+de → ja
+0.90
+0.47
+0.87 / 0.77
+0.84
+unk 16
+ja → ru
+0.93
+0.23
+0.93 / 0.27
+0.74
+unk 14, ja 8, uk 1
+mean
+0.89
+0.67
+0.89 / 0.76
+DiffMean language steering · tiny-aya-global · Steering
+6 / 8
+
+
+--- Page 7 ---
+Subtracting the average language instead of the source leaves the source component in place: for a
+Japanese source the answer stays Japanese (8) or mixes (14). For a submission the source language
+must be known, detected, or estimated from the prompt’s own activations (candidate experiment).
+7. Error map
+Failure type
+Where observed
+Example
+Caught by
+Neighbouring
+language, same
+script
+de→ru (Bulgarian 8/30, Ukrainian 1);
+hi→ar L28 (Persian, Dari, Urdu); de→ar
+(Sindhi, Persian); ja→ru L28 (Kyrgyz)
+Как да подобрите своите
+умения за управление на
+времето** Уп…
+LFS
+CJK mixing
+Japanese as target (de→ja unk 3–18,
+ru→ja unk 4–7); Chinese (unk 3–12)
+文化、社会、経済的要因对人々の饮
+食选择有显著影响，这些要因塑造了
+人们对食…
+LFS (“unk”)
+English fallback
+de→ko L28 (en 4), zh→ko (en 1), hi→ar
+L28 (en 1)
+—
+LFS
+Foreign-script
+tokens inside on-
+target text
+contrastive vector: ru 14/30, ar 15/30
+(DiffMean: 1–3/30)
+…различия в 설계,
+синтаксису…
+script count only
+Degeneration,
+loops
+over-steering: contrastive ar 11/30, ko
+5/30; role-play prompts
+저는 왕의 기사입니다. 저는 왕의 기사
+입니다. 저는 왕의 기사입니다. 저는 왕
+의 기사입…
+rep4,
+degenerate
+count
+Persona /
+identity intrusion
+role-play prompts (20–29): “I am Aya,
+made by Cohere”; with target de:
+“Zeus hier …”, “Quanty hier …”
+"안녕하세요, 저는 코헤어에서 만든 AI
+어시스턴트인 아야입니다. 저는…
+reading / judge
+only
+Late fallback to
+another
+language
+small for DiffMean at L24 (tail vs full
+LFS differ by ≤ 0.07); large when over-
+steered (contrastive β 2, ru: tail 0.23
+vs 0.47)
+—
+LFS tail
+8. Limitations
+One model (tiny-aya-global); Llama-3.1-8B-Instruct not yet tested.
+30 of 70 validation questions per pair; 256 instead of 1024 tokens. Differences of one or two
+answers (0.03–0.07) are noise.
+No official relevance judge; OR/LSS above are a preliminary judgement by another LLM on 150
+answers.
+Local engine (transformers, float16 on MPS) differs from the official vLLM/bfloat16 setup; method
+comparisons are internally consistent but absolute numbers may shift.
+Means use plain FLORES+ text without the chat template; the vector is added at all positions
+including the prompt.
+11 of the 220 cross-lingual pairs of the task; low-resource targets (Track 2) untested.
+9. Next steps and questions
+Planned experiments
+1. Direction vs length: contrastive vector rescaled to ‖μt − μs‖, and plain DiffMean for ru with α ≈
+1.2. Add foreign-script and degenerate counts to every summary.
+2. Per-target configuration: layer profile 20–30 for hard targets (ru, ja, zh, ko) and normalised
+strength (α relative to ‖h‖).
+DiffMean language steering · tiny-aya-global · Steering
+7 / 8
+
+
+--- Page 8 ---
+3. Source estimation: v = μt − (mean activation of the prompt) as a source-free alternative that
+keeps the source component.
+4. Intervention site: DiffMean on attention output and on individual attention heads; language-
+specific heads vs random heads; test whether this removes persona drift on role-play prompts.
+5. Scale-up on GPU: Llama-3.1-8B, 70 questions, 1024 tokens, official Qwen3-8B judge.
+Questions for the supervisor
+1. GPU access (cluster or cloud) for the judge, Llama-3.1-8B and full runs.
+2. Focus of the thesis: improving the method (contrastive vector, heads) or analysing where and
+why steering fails (error map, contamination, persona intrusion)?
+3. Which tracks and model to target for the shared-task submission; registration closes 31
+December 2026, evaluation 10–31 January 2027, papers February 2027.
+4. Is the foreign-script contamination metric worth developing as a contribution?
+Appendix: reproduction
+cd ~/Desktop/ThesisFolder && source .venv/bin/activate
+caffeinate -i python run_de_sweep.py --batch-size 30                       # de → 7 targets, L24/L28, 
+α 1/0.75
+caffeinate -i python run_steer_exp.py --vector random --pairs de:en de:ar de:ja de:zh de:ru de:hi 
+de:ko
+caffeinate -i python run_steer_exp.py --vector contrastive --betas 1 2      # de → ru ar ja zh ko
+caffeinate -i python run_steer_exp.py --vector target_only --pairs de:ru de:ja de:ko ja:ru hi:ar
+caffeinate -i python run_steer_exp.py --vector diff --pairs ja:ru zh:ko hi:ar ru:ja --layers 24 28
+Outputs: generations/tiny-aya-global/diffmean/k30_t256/<run>/<src>_to_<tgt>.json  (official format, ready for
+evaluate.py  with the judge), artifacts/diffmean_sweep_tiny-aya-global.csv , run summaries artifacts/*.md ,
+language means artifacts/diffmean_stats_tiny-aya-global.pt . Earlier exploratory runs (K = 4–6, 48 tokens,
+target German) motivated the choice of layers 24 and 28 and first revealed persona drift; they are superseded by the
+runs above.
+DiffMean language steering · tiny-aya-global · Steering
+8 / 8
