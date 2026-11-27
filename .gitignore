@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+generations/
+logs/
+*.pkl
+*.pt
+.env
+hf_token*

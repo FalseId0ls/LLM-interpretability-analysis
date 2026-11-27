@@ -1,0 +1,189 @@
+{
+  "overall": {
+    "lfs": 0.5398496240601504,
+    "or": 0.9796992481203007,
+    "lss": 0.6961148541814706,
+    "n_pairs": 19
+  },
+  "by_target_language": {
+    "de": {
+      "lfs": 0.5398496240601504,
+      "or": 0.9796992481203007,
+      "lss": 0.6961148541814706,
+      "n_pairs": 19
+    }
+  },
+  "by_pair": {
+    "ar_to_de": {
+      "source": "ar",
+      "target": "de",
+      "lfs": 0.5142857142857142,
+      "or": 0.9785714285714285,
+      "lss": 0.6742310321257688,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "cs_to_de": {
+      "source": "cs",
+      "target": "de",
+      "lfs": 0.38571428571428573,
+      "or": 0.9857142857142858,
+      "lss": 0.5544642857142859,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "el_to_de": {
+      "source": "el",
+      "target": "de",
+      "lfs": 0.4142857142857143,
+      "or": 0.9857142857142858,
+      "lss": 0.5833819241982507,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "en_to_de": {
+      "source": "en",
+      "target": "de",
+      "lfs": 0.9428571428571428,
+      "or": 1.0,
+      "lss": 0.9705882352941176,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "es_to_de": {
+      "source": "es",
+      "target": "de",
+      "lfs": 0.6,
+      "or": 1.0,
+      "lss": 0.7499999999999999,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "fa_to_de": {
+      "source": "fa",
+      "target": "de",
+      "lfs": 0.24285714285714285,
+      "or": 0.9928571428571429,
+      "lss": 0.3902559867877787,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "fr_to_de": {
+      "source": "fr",
+      "target": "de",
+      "lfs": 0.8857142857142857,
+      "or": 1.0,
+      "lss": 0.9393939393939393,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "hi_to_de": {
+      "source": "hi",
+      "target": "de",
+      "lfs": 0.2857142857142857,
+      "or": 0.9785714285714285,
+      "lss": 0.4422921711057304,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "ja_to_de": {
+      "source": "ja",
+      "target": "de",
+      "lfs": 0.8428571428571429,
+      "or": 0.9857142857142858,
+      "lss": 0.9087053571428572,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "ko_to_de": {
+      "source": "ko",
+      "target": "de",
+      "lfs": 0.6857142857142857,
+      "or": 1.0,
+      "lss": 0.8135593220338984,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "mt_to_de": {
+      "source": "mt",
+      "target": "de",
+      "lfs": 0.2714285714285714,
+      "or": 0.8071428571428572,
+      "lss": 0.406244087038789,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "no_to_de": {
+      "source": "no",
+      "target": "de",
+      "lfs": 0.6285714285714286,
+      "or": 0.9857142857142858,
+      "lss": 0.7676359039190898,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "ru_to_de": {
+      "source": "ru",
+      "target": "de",
+      "lfs": 0.7571428571428571,
+      "or": 0.9857142857142858,
+      "lss": 0.856440281030445,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "sw_to_de": {
+      "source": "sw",
+      "target": "de",
+      "lfs": 0.3142857142857143,
+      "or": 0.9571428571428572,
+      "lss": 0.4731942215088283,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "th_to_de": {
+      "source": "th",
+      "target": "de",
+      "lfs": 0.08571428571428572,
+      "or": 0.9857142857142858,
+      "lss": 0.15771428571428572,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "tr_to_de": {
+      "source": "tr",
+      "target": "de",
+      "lfs": 0.32857142857142857,
+      "or": 1.0,
+      "lss": 0.4946236559139785,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "uk_to_de": {
+      "source": "uk",
+      "target": "de",
+      "lfs": 0.6142857142857143,
+      "or": 0.9928571428571429,
+      "lss": 0.758984126984127,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "vi_to_de": {
+      "source": "vi",
+      "target": "de",
+      "lfs": 0.4714285714285714,
+      "or": 0.9928571428571429,
+      "lss": 0.6393031358885017,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    },
+    "zh_to_de": {
+      "source": "zh",
+      "target": "de",
+      "lfs": 0.9857142857142858,
+      "or": 1.0,
+      "lss": 0.9928057553956835,
+      "n_items": 70,
+      "n_unparsed_judge": 0
+    }
+  }
+}

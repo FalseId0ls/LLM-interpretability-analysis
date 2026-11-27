@@ -1,0 +1,13 @@
+# steering + generation
+torch
+transformers<5
+accelerate>=1.14.0
+datasets>=2.19
+huggingface_hub>=0.23
+numpy
+# evaluation (official scorer: fastText LID + Qwen3-8B judge via vLLM)
+fasttext-wheel>=0.9.2
+vllm==0.10.1
+# analysis and reports
+matplotlib
+pandas
