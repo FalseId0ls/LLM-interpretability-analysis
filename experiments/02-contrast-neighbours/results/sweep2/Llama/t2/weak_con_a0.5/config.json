@@ -1,0 +1,25 @@
+[
+ {
+  "name": "weak_con_a0.5",
+  "targets": [
+   "mt",
+   "sw"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 0.5,
+  "beta": 0.5,
+  "neighbors": {
+   "mt": [
+    "it"
+   ],
+   "sw": [
+    "tn"
+   ]
+  },
+  "neighbors_used": [
+   "tn"
+  ]
+ }
+]

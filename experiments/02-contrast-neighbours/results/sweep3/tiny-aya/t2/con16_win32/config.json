@@ -1,0 +1,50 @@
+[
+ {
+  "targets": [
+   "sw",
+   "mt",
+   "no",
+   "tr",
+   "cs",
+   "fa",
+   "vi"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "neighbors": {
+   "sw": [
+    "en",
+    "sn"
+   ],
+   "mt": [
+    "en",
+    "it"
+   ],
+   "no": [
+    "da",
+    "en"
+   ],
+   "tr": [
+    "en"
+   ],
+   "cs": [
+    "sk",
+    "en"
+   ],
+   "fa": [
+    "prs"
+   ],
+   "vi": [
+    "en"
+   ]
+  },
+  "name": "con16_win32",
+  "beta": 0.5,
+  "window": 32,
+  "neighbors_used": [
+   "en"
+  ]
+ }
+]

@@ -1,0 +1,31 @@
+[
+ {
+  "name": "fa_con_b1_voc1",
+  "targets": [
+   "fa"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "beta": 1.0,
+  "neighbors": {
+   "fa": [
+    "prs"
+   ]
+  },
+  "vocab": {
+   "against": {
+    "fa": [
+     "prs"
+    ]
+   },
+   "delta": 1,
+   "top": 300
+  },
+  "vocab_layer": 35,
+  "neighbors_used": [
+   "prs"
+  ]
+ }
+]

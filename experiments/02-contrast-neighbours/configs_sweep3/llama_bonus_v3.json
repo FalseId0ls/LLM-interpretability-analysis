@@ -1,0 +1,47 @@
+[
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "refusal": {
+   "layer": 10,
+   "alpha": 1
+  },
+  "name": "ref10_en",
+  "targets": [
+   "de",
+   "es",
+   "fr"
+  ],
+  "beta": 0.5,
+  "neighbors": {
+   "de": [
+    "en"
+   ],
+   "es": [
+    "en"
+   ],
+   "fr": [
+    "en"
+   ]
+  }
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "refusal": {
+   "layer": 10,
+   "alpha": 1
+  },
+  "name": "ref10_win32",
+  "targets": [
+   "ar",
+   "en",
+   "fr"
+  ],
+  "window": 32
+ }
+]

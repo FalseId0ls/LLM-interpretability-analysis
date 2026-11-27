@@ -1,0 +1,29 @@
+[
+ {
+  "name": "con16",
+  "targets": [
+   "no",
+   "cs",
+   "fa"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "no": [
+    "da"
+   ],
+   "cs": [
+    "sk"
+   ],
+   "fa": [
+    "prs"
+   ]
+  },
+  "neighbors_used": [
+   "da"
+  ]
+ }
+]

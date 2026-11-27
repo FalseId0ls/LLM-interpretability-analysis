@@ -1,0 +1,45 @@
+[
+ {
+  "name": "con16",
+  "targets": [
+   "sw",
+   "mt",
+   "no",
+   "tr",
+   "cs",
+   "fa"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "sw": [
+    "en",
+    "sn"
+   ],
+   "mt": [
+    "en",
+    "it"
+   ],
+   "no": [
+    "da",
+    "en"
+   ],
+   "tr": [
+    "en"
+   ],
+   "cs": [
+    "sk",
+    "en"
+   ],
+   "fa": [
+    "prs"
+   ]
+  },
+  "neighbors_used": [
+   "en"
+  ]
+ }
+]
