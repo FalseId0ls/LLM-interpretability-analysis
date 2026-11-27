@@ -1,0 +1,189 @@
+[
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "no": [
+    "da"
+   ],
+   "cs": [
+    "sk"
+   ],
+   "fa": [
+    "prs"
+   ]
+  },
+  "name": "mos_cs",
+  "out": "mos1024_A",
+  "targets": [
+   "cs"
+  ],
+  "chosen_from": "sweep2:con16"
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "window": 16,
+  "name": "mos_el",
+  "out": "mos1024_A",
+  "targets": [
+   "el"
+  ],
+  "chosen_from": "sweep3:win16"
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "fa": [
+    "prs"
+   ]
+  },
+  "vocab": {
+   "against": {
+    "fa": [
+     "prs"
+    ]
+   },
+   "delta": 1,
+   "top": 300
+  },
+  "name": "mos_fa",
+  "out": "mos1024_A",
+  "targets": [
+   "fa"
+  ],
+  "chosen_from": "vocab:fa_voc1"
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "window": 16,
+  "quality": {
+   "layers": [
+    7
+   ],
+   "alpha": 1,
+   "machine": "{WORK}/steering-benchmark/generations/night/Llama-3.1-8B-Instruct/t2/L16_a1"
+  },
+  "name": "mos_mt",
+  "out": "mos1024_B",
+  "targets": [
+   "mt"
+  ],
+  "chosen_from": "sweep4:win16_qual7"
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "beta": 0.5,
+  "neighbors": {
+   "no": [
+    "da"
+   ],
+   "cs": [
+    "sk"
+   ],
+   "fa": [
+    "prs"
+   ]
+  },
+  "name": "mos_no",
+  "out": "mos1024_B",
+  "targets": [
+   "no"
+  ],
+  "chosen_from": "sweep2:con16"
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "window": 8,
+  "trigger": {
+   "against": {
+    "mt": [
+     "it",
+     "en"
+    ],
+    "sw": [
+     "tn",
+     "en"
+    ]
+   },
+   "boost": 16
+  },
+  "name": "mos_sw",
+  "out": "mos1024_B",
+  "targets": [
+   "sw"
+  ],
+  "chosen_from": "sweep4:win8_trig"
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "decay": {
+   "steps": 64,
+   "floor": 0.3
+  },
+  "name": "mos_th",
+  "out": "mos1024_C",
+  "targets": [
+   "th"
+  ],
+  "chosen_from": "sweep3:dec64"
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "mode": "project",
+  "name": "mos_tr",
+  "out": "mos1024_C",
+  "targets": [
+   "tr"
+  ],
+  "chosen_from": "sweep3:proj16"
+ },
+ {
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "mos_uk",
+  "out": "mos1024_D",
+  "targets": [
+   "uk"
+  ],
+  "chosen_from": "night:L16_a1"
+ },
+ {
+  "layers": [
+   18
+  ],
+  "alpha": 1,
+  "name": "mos_vi",
+  "out": "mos1024_D",
+  "targets": [
+   "vi"
+  ],
+  "chosen_from": "sweep2:L18_a1"
+ }
+]

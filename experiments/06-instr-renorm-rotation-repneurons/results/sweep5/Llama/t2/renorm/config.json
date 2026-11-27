@@ -1,0 +1,17 @@
+[
+ {
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "tr"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "renorm",
+  "renorm": true,
+  "neighbors_used": []
+ }
+]

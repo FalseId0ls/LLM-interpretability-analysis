@@ -1,0 +1,17 @@
+[
+ {
+  "name": "instr16_a2",
+  "targets": [
+   "mt",
+   "sw"
+  ],
+  "layers": [],
+  "instr": {
+   "layers": [
+    16
+   ],
+   "alpha": 2
+  },
+  "neighbors_used": []
+ }
+]

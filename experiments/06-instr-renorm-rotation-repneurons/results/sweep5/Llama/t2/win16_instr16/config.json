@@ -1,0 +1,21 @@
+[
+ {
+  "name": "win16_instr16",
+  "targets": [
+   "mt",
+   "sw"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "window": 16,
+  "instr": {
+   "layers": [
+    16
+   ],
+   "alpha": 1
+  },
+  "neighbors_used": []
+ }
+]

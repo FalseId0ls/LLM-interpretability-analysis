@@ -1,0 +1,17 @@
+[
+ {
+  "targets": [
+   "mt",
+   "sw",
+   "el",
+   "tr"
+  ],
+  "layers": [
+   16
+  ],
+  "alpha": 1,
+  "name": "rot10",
+  "rotate": 10,
+  "neighbors_used": []
+ }
+]
